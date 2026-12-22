@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viscous Time Vision: crack detection software for concrete, welds and metal surfaces</title>
+<meta name="description" content="Find and measure hairline cracks in images of concrete, welds and metal surfaces, without false alarms from pores, stains and weld ripples. Tested on public expert-labelled data. Free 14-day trial on your own images.">
+<link rel="canonical" href="https://vision.vtt-tech.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Viscous Time Technologies">
+<meta property="og:url" content="https://vision.vtt-tech.com/">
+<meta property="og:title" content="Viscous Time Vision by Viscous Time Technologies">
+<meta property="og:description" content="Crack detection and measurement for concrete, welds and metal surfaces: hairline cracks found, pores, stains and weld ripples left alone. Free 14-day trial on your own images.">
+<meta property="og:image" content="https://vision.vtt-tech.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Viscous Time Vision: a weld micrograph with its hot cracks marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16232A">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vtt-tech.com/#org","name":"Viscous Time Technologies","url":"https://vtt-tech.com/","sameAs":["https://www.youtube.com/@ViscousTimeTech"],"founder":{"@id":"https://vtt-tech.com/#raoul"}},{"@type":"Person","@id":"https://vtt-tech.com/#raoul","name":"Raoul Bianchetti","jobTitle":"Founder and Inventor","url":"https://vtt-tech.com/contact","sameAs":["https://orcid.org/0009-0001-4217-9438"],"worksFor":{"@id":"https://vtt-tech.com/#org"}},{"@type":"WebPage","@id":"https://vision.vtt-tech.com/","url":"https://vision.vtt-tech.com/","name":"Viscous Time Vision by Viscous Time Technologies","publisher":{"@id":"https://vtt-tech.com/#org"},"inLanguage":"en","about":{"@id":"https://vision.vtt-tech.com/#software"}},{"@type":"SoftwareApplication","@id":"https://vision.vtt-tech.com/#software","name":"Viscous Time Vision","url":"https://vision.vtt-tech.com/","applicationCategory":"BusinessApplication","applicationSubCategory":"Crack detection and non-destructive inspection","operatingSystem":"Web, Linux","description":"Crack detection and measurement software for images of concrete, welds and metal surfaces. It marks hairline cracks and measures their count, length and width while ignoring pores, bugholes, stains and weld ripples, and compares every image with the Frangi filter.","keywords":"crack detection, hairline crack detection, concrete crack detection, weld crack detection, surface crack inspection, non-destructive testing, NDT image analysis, bridge inspection, drone inspection, crack measurement, crack width, micrograph analysis","audience":{"@type":"BusinessAudience","audienceType":"Inspection companies, asset owners, engineering consultancies, fabricators, NDT and materials laboratories, drone survey companies"},"creator":{"@id":"https://vtt-tech.com/#org"},"publisher":{"@id":"https://vtt-tech.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free 14-day hosted trial"}},{"@type":"FAQPage","@id":"https://vision.vtt-tech.com/#faq","mainEntity":[{"@type":"Question","name":"What does Viscous Time Vision find?","acceptedAnswer":{"@type":"Answer","text":"Thin, line-shaped defects in images: hairline and wider cracks in concrete, masonry and stone, and surface cracks in welds, castings and machined metal. It marks them, measures them and gives each image a result: crack indicated, possible crack to review, or no crack indicated."}},{"@type":"Question","name":"How is it different from deep-learning crack detectors?","acceptedAnswer":{"@type":"Answer","text":"Deep-learning models must be trained on thousands of labelled images and often stumble on surfaces they were not trained on. Viscous Time Vision needs no training data: it uses a fixed method built on patent-pending work, gives the same result every time, shows a likelihood map that explains each mark, and runs on ordinary processors without a graphics card."}},{"@type":"Question","name":"Has it been tested?","acceptedAnswer":{"@type":"Answer","text":"Yes, on public datasets with expert pixel markings: hairline concrete cracks from bridges and tunnels (NCCD-PF) and hot cracks in steel welds (BAM). It agrees with the experts about twice as well as the Frangi filter and better than the Sato, Meijering and top-hat filters, and it marks far less of crack-free surfaces. The figures are under Tested on this page."}},{"@type":"Question","name":"What images work best?","acceptedAnswer":{"@type":"Answer","text":"Images in which the cracks you care about are at least about 2 pixels wide, taken square to the surface with even light. Photos, drone images, micrographs and scans all work, in PNG, JPEG, TIFF (8 or 16 bit), BMP, WebP or PGM. Heavily compressed images blur fine cracks, so use the original files where you can."}},{"@type":"Question","name":"Can it measure cracks in millimetres?","acceptedAnswer":{"@type":"Answer","text":"Yes. Give the pixel size (millimetres per pixel) when you create an inspection, and lengths and widths are reported in millimetres. A ruler or scale bar in one image is the easiest way to find it. Widths are upper estimates, so measure critical cracks with a crack gauge or microscope."}},{"@type":"Question","name":"Does it work on X-ray, CT or dye-penetrant images?","acceptedAnswer":{"@type":"Answer","text":"You can choose whether cracks look darker or brighter than the surface, which covers dye-penetrant and fluorescent images and many X-ray images. The public benchmarks so far are concrete photos and weld micrographs; for X-ray, CT or thermal images we suggest a pilot on your own data."}},{"@type":"Question","name":"Is it a certified inspection method?","acceptedAnswer":{"@type":"Answer","text":"No. It is a screening and measurement aid for trained inspectors. Decisions about safety, repair, acceptance and compliance stay with your inspectors and the standards you work to."}},{"@type":"Question","name":"Can it run on our own servers, offline or inside our software?","acceptedAnswer":{"@type":"Answer","text":"Yes. The engine is a compact C++ library with no outside dependencies. Under licence it can run as a hosted service, on your own servers with no internet connection, or inside your inspection software, drones and robots."}},{"@type":"Question","name":"Who can see our images?","acceptedAnswer":{"@type":"Answer","text":"Only your team, through your access key. Uploaded images are deleted as soon as they have been analysed, results are deleted when you delete them or when the trial ends, and we never use your images to train or tune the software without your written permission. The trial runs on servers in the EU."}},{"@type":"Question","name":"Is it for medical images?","acceptedAnswer":{"@type":"Answer","text":"No. Viscous Time Vision is for industrial and structural inspection. Retinal images appear on this page only as a research benchmark for tracing faint lines; the software is not for clinical or diagnostic use."}},{"@type":"Question","name":"How is it priced?","acceptedAnswer":{"@type":"Answer","text":"The trial is free. Pilots and licences are quoted for your volume of images and the way you want to run it: hosted, on your own servers, or built into your software. Write to info.vision@vtt-tech.com."}},{"@type":"Question","name":"Are the example images real?","acceptedAnswer":{"@type":"Answer","text":"Yes. They come from two public datasets with expert crack markings, published under the Creative Commons Attribution 4.0 licence: NCCD-PF (AGH University of Krakow) and the BAM hot-cracking dataset (Bundesanstalt für Materialforschung und -prüfung). Every result on this page is the engine's own output."}}]}]}</script>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FiraSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(assets/fonts/FiraSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:500;font-display:swap;src:url(assets/fonts/FiraSans-Medium.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:600;font-display:swap;src:url(assets/fonts/FiraSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:700;font-display:swap;src:url(assets/fonts/FiraSans-Bold.woff2) format("woff2")}
+:root{
+  --ink:#16232A;--ink2:#45535C;--ink3:#67747D;--page:#F2F5F6;--paper:#FFFFFF;--rule:#D3DBDF;--rule2:#C2CDD2;--soft:#F6F8F9;
+  --bar:#16232A;--bar2:#0F1A1F;--bar3:#22323A;--slate:#5A6870;--acc:#0E9384;--acc2:#0A6F64;--accsoft:#DDF2EF;--acc3:#5FD3C3;
+  --crack:#E5482C;--expert:#F2B705;--ok:#0A6F64;
+  --sans:"Fira Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--acc2)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:600;letter-spacing:-.018em;margin:0;color:var(--ink)}
+h2{font-size:38px;line-height:1.15;margin:0 0 14px}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+.kicker{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:3px;background:var(--acc);border-radius:2px}
+.lead{font-size:19px;color:var(--ink2);max-width:780px;margin:0 0 30px}
+section{padding:92px 0}
+section.gray{background:var(--page);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+section.dark{background:var(--bar);color:#DCE4E7}
+section.dark h2,section.dark h3{color:#fff}section.dark .lead{color:#B9C6CC}section.dark .kicker{color:var(--acc3)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:6px;padding:13px 22px;font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;border:0;white-space:nowrap}
+.btn.primary{background:var(--acc);color:#fff}.btn.primary:hover{background:var(--acc2)}
+.btn.line{background:#fff;color:var(--bar);border:1.5px solid var(--rule2)}.btn.line:hover{border-color:var(--slate)}
+.tag{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--accsoft);color:var(--acc2)}
+.tag.mute{background:#EBF0F2;color:var(--slate)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--bar);color:#fff;border-bottom:4px solid var(--acc)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-weight:600;font-size:17px;margin-right:auto;min-width:0}
+.brand img{height:32px;display:block;flex:none}.brand span{padding-left:14px;border-left:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.top nav{display:flex;gap:2px}.top nav a{color:#CFD9DD;text-decoration:none;font-size:15px;padding:7px 9px;border-radius:5px;white-space:nowrap}
+.top nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.top .signin{color:#9FE7DC;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.top .btn{padding:9px 15px;font-size:15px}
+/* hero */
+.hero{padding:66px 0 0;background:radial-gradient(1100px 520px at 85% 8%,#E2F5F2 0,rgba(226,245,242,0) 60%),linear-gradient(180deg,#fff 0,#fff 75%,var(--page) 100%);border-bottom:1px solid var(--rule)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:52px;align-items:center}
+.hero h1{font-size:50px;line-height:1.05;margin:0 0 22px;color:var(--bar);letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.who{color:var(--ink3);font-size:15px;margin:22px 0 0}
+.live{background:var(--paper);border:1px solid var(--rule);border-radius:14px;box-shadow:0 24px 60px rgba(22,35,42,.14);overflow:hidden}
+.live .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--bar);color:#fff;font-size:13px}
+.live .lh b{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--acc3)}
+.live .lb{padding:14px 16px 14px}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.vtabs button{font:600 13.5px var(--sans);padding:7px 11px;border-radius:7px;border:1px solid var(--rule2);background:#fff;color:var(--ink2);cursor:pointer}
+.vtabs button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#fff}
+.vtabs button .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.cmp{position:relative;aspect-ratio:1;background:#0E171C;border-radius:8px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .tp{clip-path:inset(0 0 0 50%)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp .kn{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none;display:flex;align-items:center;justify-content:center;color:var(--bar);font:700 13px/1 var(--sans);letter-spacing:-1px}
+.cmp .lab{position:absolute;top:10px;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(14,23,28,.72);border-radius:3px;padding:5px 7px;pointer-events:none}
+.cmp .lab.l{left:10px}.cmp .lab.r{right:10px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.mini div{background:var(--soft);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font-size:12.5px;color:var(--ink3);line-height:1.35}
+.mini b{display:block;font-size:19px;color:var(--ink);font-weight:600;line-height:1.25}
+.mini .hl b{color:var(--acc2)}
+.live .note{font-size:12px;color:var(--ink3);margin:10px 0 0;line-height:1.45}
+.brief{margin:46px 0 0;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--acc);border-radius:12px;padding:30px 34px 28px;box-shadow:0 10px 30px rgba(22,35,42,.06)}
+.bcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.brief h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px;font-weight:600}
+.brief p{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:56px 0 0;border-top:1px solid var(--rule)}
+.stat{padding:24px 22px 26px 0}.stat+.stat{padding-left:22px;border-left:1px solid var(--rule)}
+.stat b{display:block;font:600 38px/1.05 var(--sans);color:var(--acc2);margin-bottom:8px;letter-spacing:-.02em}
+.stat span{display:block;font-size:15px;color:var(--ink2);line-height:1.45}
+.basis{font-size:13.5px;color:var(--ink3);margin:0;border-top:1px solid var(--rule);padding:14px 0 26px}
+/* who */
+.who-s{padding:76px 0 64px;background:var(--page);border-bottom:1px solid var(--rule)}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.wcard{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:22px 22px 20px;border-top:3px solid var(--bar)}
+.wcard h3{margin:0 0 8px;font-size:19px;color:var(--bar)}
+.wcard p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.55}
+.wnot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--acc);border-radius:10px;padding:20px 24px;font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.wnot b{color:var(--ink);font-weight:600}
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 22px}
+.thumbs button{all:unset;cursor:pointer;border-radius:8px;overflow:hidden;border:2px solid transparent;position:relative;aspect-ratio:1;background:#0E171C}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82}
+.thumbs button span{position:absolute;left:0;right:0;bottom:0;font:600 11px/1.2 var(--sans);color:#fff;background:linear-gradient(transparent,rgba(10,16,20,.85));padding:14px 6px 5px}
+.thumbs button[aria-pressed=true]{border-color:var(--acc)}.thumbs button[aria-pressed=true] img{opacity:1}
+.thumbs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.expanel{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px}
+.expanel h3{font-size:21px;margin:4px 0 6px}
+.expanel p{color:var(--ink2);font-size:15.5px;margin:0 0 14px}
+.lvl{display:inline-block;font:600 12.5px/1 var(--sans);border-radius:4px;padding:5px 9px}
+.lvl.crack{background:#FBE3DD;color:#B23A20}.lvl.possible{background:#FDF0D8;color:#9A6212}.lvl.none{background:var(--accsoft);color:var(--ok)}
+table.mt{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 0}
+table.mt th{font-weight:600;color:var(--ink3);text-align:right;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:0 6px 8px;border-bottom:2px solid var(--bar)}
+table.mt td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right}
+table.mt th:first-child,table.mt td:first-child{text-align:left;padding-left:0;color:var(--ink2)}
+table.mt td.v{font-weight:600;color:var(--acc2)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:12px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fine{font-size:13.5px;color:var(--ink3);margin:14px 0 0;line-height:1.5}
+/* why */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:26px}
+section.gray .card{background:#fff}
+.card p{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.myth .q{font:600 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin:0 0 12px}
+.myth .fig{display:flex;align-items:baseline;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+.myth .fig b{font-size:26px;color:var(--acc2);font-weight:600;white-space:nowrap}
+.myth .fig span{font-size:14px;color:var(--ink2);line-height:1.4}
+/* tested */
+.tgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+.tpanel{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:26px 28px 22px}
+.tpanel h3{font-size:19px;margin:0 0 6px}.tpanel .sub{margin:0 0 18px;color:var(--ink3);font-size:14.5px;line-height:1.5}
+.bars{display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 50px;align-items:center;gap:12px;font-size:14.5px;color:var(--ink2);line-height:1.3}
+.bar .tr{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;background:var(--slate);border-radius:3px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar.eng{color:var(--ink);font-weight:600}.bar.eng .tr i{background:var(--acc)}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.tnote{margin:16px 0 0;font-size:13.5px;color:var(--ink3);line-height:1.5;border-top:1px solid var(--rule);padding-top:12px}
+.ttab{margin-top:24px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px 26px}
+table.lt{width:100%;border-collapse:collapse;font-size:15px}
+table.lt th{text-align:right;font-weight:600;color:var(--ink3);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:0 8px 8px;border-bottom:2px solid var(--bar);vertical-align:bottom}
+table.lt td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right}
+table.lt th:first-child,table.lt td:first-child{text-align:left;padding-left:0}
+table.lt td.v{font-weight:600;color:var(--acc2)}
+table.lt tr.res td{color:var(--ink3)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:3px;background:linear-gradient(90deg,var(--acc3),var(--acc))}
+.steps div{position:relative;padding:62px 18px 0 0}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--bar);border:3px solid var(--acc);color:#fff;font:600 18px/42px var(--sans);text-align:center;box-sizing:border-box}
+.steps h3{font-size:17.5px}.steps p{font-size:15px;color:var(--ink2);margin:6px 0 0;line-height:1.55}
+.method{margin-top:42px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.method .card h3{font-size:17px}
+/* trial steps */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:var(--rule)}
+.tl div{position:relative;padding:40px 20px 0 0}
+.tl div::before{content:"";position:absolute;top:6px;left:0;width:21px;height:21px;border-radius:50%;background:#fff;border:4px solid var(--acc)}
+.tl b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);margin-bottom:6px}
+.tl h3{font-size:18px}.tl p{font-size:15px;color:var(--ink2);margin:6px 0 0}
+/* receive */
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.rthumbs{display:flex;gap:14px;margin:0 0 22px}
+.rthumbs img{width:31%;max-width:175px;height:auto;border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 20px rgba(22,35,42,.14);background:#fff}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--rule)}
+.ticks li::before{content:"";position:absolute;left:3px;top:17px;width:13px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.ticks b{color:var(--ink)}
+section.dark .ticks li{border-color:#33454E;color:#CFD9DD}section.dark .ticks b{color:#fff}
+section.dark .ticks li::before{border-color:var(--acc3)}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:56px}
+.chk{display:grid;grid-template-columns:1fr;gap:18px}
+.chk>div{display:flex;gap:14px}
+.ic{flex:0 0 34px;height:34px;border-radius:50%;background:var(--bar3);border:1px solid #3B4F59;display:flex;align-items:center;justify-content:center}
+.ic::after{content:"";width:12px;height:6px;border-left:2.5px solid var(--acc3);border-bottom:2.5px solid var(--acc3);transform:rotate(-45deg) translate(1px,-1px)}
+.chk p{margin:4px 0 0;color:#B9C6CC;font-size:15px}
+.chk h3{font-size:17px}
+/* path */
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.path .card .tag{margin-bottom:12px}
+.path ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
+.path li{margin:4px 0}
+.path .card.main{border:2px solid var(--acc);box-shadow:0 14px 34px rgba(14,147,132,.14)}
+.expect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px;margin-top:64px;padding-top:56px;border-top:1px solid var(--rule)}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.ei{display:flex;gap:16px;align-items:flex-start}
+.ei h3{font:600 17px/1.35 var(--sans);margin:12px 0 6px;color:var(--ink)}
+.ei p{margin:0;color:var(--ink2);font-size:16px;line-height:1.6}
+.ico{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accsoft);border:1px solid #9ED8CF;color:var(--acc2);display:flex;align-items:center;justify-content:center}
+/* form */
+.fwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+form.req{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(22,35,42,.06)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.fg .full{grid-column:1/-1}
+form.req label{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
+form.req input,form.req select,form.req textarea{width:100%;font:16px/1.4 var(--sans);padding:10px 12px;border:1px solid var(--rule2);border-radius:6px;background:#fff;color:var(--ink)}
+form.req textarea{min-height:84px}
+form.req label.consent{display:flex;gap:10px;font-weight:400;font-size:14.5px;color:var(--ink2)}
+form.req label.consent input{width:auto;margin-top:4px}
+.sent{background:var(--accsoft);border:1px solid #9ED8CF;border-radius:12px;padding:20px}
+.sent h3{color:var(--ok)}
+.sent pre{white-space:pre-wrap;font:13.5px/1.5 var(--sans);background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px;max-height:220px;overflow:auto;margin:12px 0}
+.dnote{font-size:14px;color:var(--ink3);margin:10px 0 0}
+details{border-bottom:1px solid var(--rule);padding:4px 0}
+details summary{cursor:pointer;font-weight:600;font-size:17.5px;padding:14px 34px 14px 0;list-style:none;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:24px;color:var(--acc2);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--ink2);max-width:860px}
+footer{background:var(--bar);color:#B9C6CC;padding:44px 0 34px;font-size:15px;border-top:4px solid var(--acc)}
+footer a{color:#9FE7DC}
+footer .fl{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer b{color:#fff}
+footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #33454E;padding-top:16px;line-height:1.55}
+.mcta{display:none}
+@media (max-width:1100px){.top nav{display:none}}
+@media (max-width:1000px){
+  .hgrid,.ex,.rgrid,.fwrap,.g2,.tgrid2{grid-template-columns:1fr}.g3,.path,.method{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0;padding-left:0}
+  .hero h1{font-size:42px}h2{font-size:31px}.tl{grid-template-columns:1fr 1fr;row-gap:26px}.tl::before{display:none}
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wnot{grid-template-columns:1fr;gap:12px}
+  .steps{grid-template-columns:1fr;row-gap:24px}.steps::before{display:none}.steps div{padding:4px 0 0 66px;min-height:50px}
+  .expect{grid-template-columns:1fr;gap:28px}.bcols{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:640px){
+  .brand span{display:none}.top .signin{display:none}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .fg{grid-template-columns:1fr}.hero h1{font-size:36px}section{padding:64px 0}.tl{grid-template-columns:1fr}.wgrid,.eg{grid-template-columns:1fr}
+  .wrap{padding:0 18px}.expanel,.tpanel{padding:18px}.thumbs{grid-template-columns:repeat(3,1fr)}.brief{padding:24px 20px}
+  .bar{grid-template-columns:minmax(0,1fr) 50px;row-gap:4px}.bar .tr{grid-column:1/-1;grid-row:2}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.svg" alt="Viscous Time Technologies" width="123" height="32"><span>Viscous Time Vision</span></a>
+  <nav aria-label="Sections"><a href="#see">See it work</a><a href="#tested">Tested</a><a href="#how">How it works</a><a href="#trial-steps">The trial</a><a href="#questions">Questions</a></nav>
+  <a class="signin" href="https://trial.vision.vtt-tech.com/">Trial sign-in</a>
+  <a class="btn primary" href="#trial">Request a trial</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <p class="kicker">For inspection teams · concrete, welds and metal</p>
+      <h1>Find the hairline cracks. <em>Leave the pores, stains and weld ripples alone.</em></h1>
+      <p class="lead" style="font-size:19px;margin-bottom:28px">Viscous Time Vision finds thin cracks in images of concrete, welds and metal surfaces and measures them: count, length and width, image by image. It is built to ignore the round pores, bugholes, stains and regular surface texture that make standard filters raise false alarms.</p>
+      <div class="row"><a class="btn primary" href="#trial">Request a free 14-day trial</a><a class="btn line" href="#see">Explore real results</a></div>
+      <p class="who">For bridge and tunnel inspectors, weld and NDT teams, failure-analysis laboratories and drone survey companies. No training data needed; runs on ordinary servers.</p>
+    </div>
+    <div class="live" id="hero">
+      <div class="lh"><b>Try it</b><span>Weld micrograph with hot cracks · drag across</span></div>
+      <div class="lb">
+        <div class="vtabs" role="group" aria-label="Compare the image with">
+          <button type="button" data-v="vtt" aria-pressed="true"><span class="sw" style="background:var(--crack)"></span>Viscous Time Vision</button>
+          <button type="button" data-v="frangi" aria-pressed="false"><span class="sw" style="background:var(--crack)"></span>Frangi filter</button>
+          <button type="button" data-v="expert" aria-pressed="false"><span class="sw" style="background:var(--expert)"></span>Expert's marking</button>
+        </div>
+        <div class="cmp" id="heroCmp" tabindex="0" role="slider" aria-label="Drag to compare the original image with the result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img class="bt" src="assets/ex/w1_orig.jpg" alt="Light-microscope image of a TIG weld surface with hot cracks" width="640" height="640" fetchpriority="high">
+          <img class="tp" src="assets/ex/w1_vtt.jpg" alt="The same image with the cracks found by Viscous Time Vision marked in red" width="640" height="640">
+          <span class="ln"></span><span class="kn">‹ ›</span><span class="lab l">Image</span><span class="lab r" id="heroLab">Viscous Time Vision</span>
+        </div>
+        <div class="mini"><div class="hl"><b id="hm1">0.85</b>agreement with the expert's marking (1 = perfect)</div><div><b id="hm2">0.65%</b>of the surface marked as crack</div></div>
+        <p class="note" id="heroNote">Only the cracks are marked. The Frangi filter, a widely used standard method, also marks the regular solidification ripples of the weld. Image: BAM hot-cracking dataset, CC BY 4.0.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="brief">
+    <div class="bcols">
+      <div><h2>The problem</h2><p>Inspectors review thousands of images of bridges, tunnels, welds and parts. Hairline cracks are a few pixels wide, and the surfaces around them are full of pores, stains, scratches and texture. Standard line filters mark all of it, so a person still checks every image by eye.</p></div>
+      <div><h2>How we built it</h2><p>The Viscous Time Research Team built Viscous Time Vision on its own patent-pending methods, first developed to trace faint filaments in deep-space telescope images. It follows each candidate along its own direction, so a crack stays connected while round and repeating shapes fade out.</p></div>
+      <div><h2>What you gain</h2><p>Fewer false alarms and better-traced cracks, with measurements for every image, a comparison with the standard method, a PDF report and crack masks you can check. On public expert-labelled images it agrees with the experts about twice as well as the Frangi filter.</p></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>2.1×</b><span>better agreement with expert crack markings than the Frangi filter, on hairline concrete cracks</span></div>
+    <div class="stat"><b>1.9×</b><span>better agreement on hot cracks in steel welds, with every cracked weld told apart from the crack-free ones</span></div>
+    <div class="stat"><b>21× less</b><span>of a crack-free concrete surface marked by mistake: 0.37% against the Frangi filter's 7.7%</span></div>
+    <div class="stat"><b>49 of 50</b><span>expert-labelled crack images where it agrees with the experts better than the Frangi filter</span></div>
+  </div>
+  <p class="basis">Public data: NCCD-PF hairline concrete cracks (40 cracked and 15 crack-free tiles) and BAM weld hot cracks (10 cracked and 2 crack-free micrographs), both with expert pixel masks and licensed CC BY 4.0. Agreement is the precision–recall area against the expert masks. Details under <a href="#tested">Tested</a>.</p>
+</div></section>
+
+<section id="who" class="who-s"><div class="wrap">
+  <p class="kicker">Who it is for</p>
+  <h2>Made for the people who look at surfaces for a living</h2>
+  <p class="lead">It reads the images your team already takes, from a phone, a drone, a microscope or a scanner, and marks the thin line-shaped defects in them.</p>
+  <div class="wgrid">
+    <div class="wcard"><h3>Bridges, tunnels and buildings</h3><p>Screen inspection photos of concrete decks, piers, tunnel linings and walls for hairline cracks, without bugholes and stains filling the report.</p></div>
+    <div class="wcard"><h3>Welding and NDT</h3><p>Check weld beads and machined parts for surface cracks, with the solidification ripples and grinding marks left out.</p></div>
+    <div class="wcard"><h3>Laboratories</h3><p>Measure cracks in micrographs for failure analysis, hot-cracking tests and material qualification, with masks you can keep.</p></div>
+    <div class="wcard"><h3>Drones and robots</h3><p>Turn large image sets from survey flights and crawlers into a short list of images that need a person's eye.</p></div>
+  </div>
+  <div class="wnot">
+    <div><b>What it is.</b> Image analysis software that marks and measures thin cracks, compared on every image with a standard method, with a report and masks to check.</div>
+    <div><b>What it is not.</b> It is not a certified inspection method and it does not replace your inspectors or your procedure. It is not for medical or clinical use.</div>
+    <div><b>What you need.</b> Images in which the cracks you care about are at least about 2 pixels wide: PNG, JPEG or TIFF, including 16-bit microscope and X-ray files.</div>
+  </div>
+</div></section>
+
+<section id="see"><div class="wrap">
+  <p class="kicker">See it work</p>
+  <h2>Six real images. Compare for yourself.</h2>
+  <p class="lead">Every picture below is the engine's own output, made by the same software the trial runs. Pick an image, then drag across it to compare the original with Viscous Time Vision, the Frangi filter, the crack likelihood map or the expert's own marking.</p>
+  <div class="thumbs" id="thumbs" role="group" aria-label="Choose an image"></div>
+  <div class="ex">
+    <div>
+      <div class="vtabs" id="exTabs" role="group" aria-label="Compare the image with">
+        <button type="button" data-v="vtt" aria-pressed="true"><span class="sw" style="background:var(--crack)"></span>Viscous Time Vision</button>
+        <button type="button" data-v="frangi" aria-pressed="false"><span class="sw" style="background:var(--crack)"></span>Frangi filter</button>
+        <button type="button" data-v="heat" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#0E3C48,#28AFA0,#FAEB78)"></span>Likelihood map</button>
+        <button type="button" data-v="expert" aria-pressed="false"><span class="sw" style="background:var(--expert)"></span>Expert's marking</button>
+      </div>
+      <div class="cmp" id="exCmp" tabindex="0" role="slider" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="bt" alt="" width="640" height="640" loading="lazy"><img class="tp" alt="" width="640" height="640" loading="lazy">
+        <span class="ln"></span><span class="kn">‹ ›</span><span class="lab l" id="exLabL">Image</span><span class="lab r" id="exLabR">Viscous Time Vision</span>
+      </div>
+      <div class="legend"><span><i style="background:var(--crack)"></i>Marked as crack</span><span><i style="background:var(--expert)"></i>Crack marked by the dataset's experts</span><span>Arrow keys move the divider</span></div>
+    </div>
+    <div class="expanel" id="exPanel" aria-live="polite"></div>
+  </div>
+  <p class="fine">Concrete tiles: NCCD-PF dataset, K. Tomaszkiewicz and T. Owerko, AGH University of Krakow, <i>Scientific Data</i> 10 (2023), CC BY 4.0, shown enlarged from 224 × 224 pixels. Weld images: BAM hot-cracking dataset, P. Liepold, A. Kromm and T. Kannengiesser, Bundesanstalt für Materialforschung und -prüfung, Zenodo (2025), CC BY 4.0, 768 × 768 pixels. The same six images are built into the trial.</p>
+</div></section>
+
+<section id="why" class="gray"><div class="wrap">
+  <p class="kicker">Why it matters</p>
+  <h2>A crack is a line. Most of what a surface shows is not.</h2>
+  <p class="lead">Standard filters respond to anything dark and narrow. Three things on real surfaces set them off, each shown on the public test data.</p>
+  <div class="g3">
+    <div class="card myth"><p class="q">Pores and stains</p><h3>Concrete is full of dark spots</h3><p>Bugholes, pores and stains are dark like cracks. Viscous Time Vision tells round and blotchy shapes from long thin ones, so a clean surface stays clean.</p><div class="fig"><b>0.37%</b><span>of crack-free concrete marked, against 7.7% for the Frangi filter</span></div></div>
+    <div class="card myth"><p class="q">Ripples and texture</p><h3>A weld bead is made of lines</h3><p>Solidification ripples and grinding marks repeat side by side. The engine recognises the repetition and keeps only the line that breaks the pattern.</p><div class="fig"><b>1.00</b><span>cracked and crack-free welds fully told apart (Frangi: 0.65)</span></div></div>
+    <div class="card myth"><p class="q">Hairline width</p><h3>The cracks that matter are faint</h3><p>A pre-failure crack can be two pixels wide and broken by noise. Following it along its direction keeps it in one piece, so its length can be measured.</p><div class="fig"><b>0.60</b><span>overlap with the expert masks on hairline concrete cracks (Frangi: 0.50)</span></div></div>
+  </div>
+</div></section>
+
+<section id="tested"><div class="wrap">
+  <p class="kicker">Tested</p>
+  <h2>Scored against expert markings, pixel by pixel</h2>
+  <p class="lead">We test on public datasets whose cracks were traced by experts, and compare with the four filters most often used for thin structures. Anyone can download the data and check.</p>
+  <div class="tgrid2">
+    <div class="tpanel"><h3>Hairline concrete cracks</h3><p class="sub">NCCD-PF: 40 bridge and tunnel tiles with cracks under 0.3 mm, 37 of them with bugholes. Agreement with the expert masks (precision–recall area, 1 = perfect).</p>
+      <div class="bars" data-bars='[["Viscous Time Vision",0.567,1],["Frangi (1998)",0.273],["Top-hat",0.247],["Sato (1998)",0.246],["Meijering (2004)",0.230]]'></div>
+      <p class="tnote">Better than the Frangi filter on 39 of the 40 cracked tiles. Image by image, cracked tiles are told apart from 15 crack-free tiles with an area under the curve of 0.91 (Frangi: 0.24).</p></div>
+    <div class="tpanel"><h3>Hot cracks in steel welds</h3><p class="sub">BAM: 10 light-microscope images of TIG weld surfaces with hot cracks, plus 2 crack-free welds with strong ripples. Same scoring.</p>
+      <div class="bars" data-bars='[["Viscous Time Vision",0.845,1],["Frangi (1998)",0.455],["Sato (1998)",0.380],["Meijering (2004)",0.339],["Top-hat",0.278]]'></div>
+      <p class="tnote">Better than the Frangi filter on all 10 cracked welds (from 0.78 to 0.91). Cracked and crack-free welds are fully told apart: area under the curve 1.00 (Frangi: 0.65).</p></div>
+  </div>
+  <div class="ttab scroll">
+    <table class="lt"><thead><tr><th>Dataset</th><th>Images</th><th>Viscous Time Vision</th><th>Frangi filter</th><th>Better on</th><th>Image-level detection</th></tr></thead><tbody>
+      <tr><td>NCCD-PF, hairline concrete cracks</td><td>40 + 15 crack-free</td><td class="v">0.567</td><td>0.273</td><td>39 of 40</td><td>0.91 (Frangi 0.24)</td></tr>
+      <tr><td>BAM, hot cracks in TIG welds</td><td>10 + 2 crack-free</td><td class="v">0.845</td><td>0.455</td><td>10 of 10</td><td>1.00 (Frangi 0.65)</td></tr>
+      <tr class="res"><td>CHASE_DB1, retinal vessels (research benchmark)</td><td>28</td><td>0.706</td><td>0.632</td><td>28 of 28</td><td>–</td></tr>
+    </tbody></table>
+    <p class="fine">Scores are the precision–recall area against the expert masks, averaged over the images. Every method uses the same image scales for each material. The retinal benchmark tests how faint, branching lines are traced; it is a research benchmark only, and Viscous Time Vision is not for clinical or diagnostic use (data: Kingston University, Fraz et al., IEEE TBME 2012).</p>
+  </div>
+</div></section>
+
+<section id="how" class="gray"><div class="wrap">
+  <p class="kicker">How it works</p>
+  <h2>From a photograph to a measured crack in about a second</h2>
+  <p class="lead">Viscous Time Vision does not learn from labelled examples. It uses a fixed, explainable method, so the same image always gives the same result, and you can see why something was marked.</p>
+  <div class="steps">
+    <div><h3>Even out the light</h3><p>Shadows, glare and uneven lighting are removed, so a crack in a dark corner counts as much as one in the middle.</p></div>
+    <div><h3>Look for thin lines</h3><p>Every small region is checked for line-like shape at several widths, from a hairline up to a wide crack.</p></div>
+    <div><h3>Follow the line</h3><p>Each candidate is followed along its own direction. A real crack stays connected across noise and small gaps.</p></div>
+    <div><h3>Drop look-alikes</h3><p>Round pores, blotchy stains and repeating ripples fade out, with settings made for concrete or for metal.</p></div>
+    <div><h3>Measure and report</h3><p>Count, length, width and marked area for every image, next to the standard method, with masks and a PDF report.</p></div>
+  </div>
+  <div class="method">
+    <div class="card"><h3>No training data</h3><p>There is no neural network to train or retrain. It works on day one with your images, on materials it has not been shown before.</p></div>
+    <div class="card"><h3>Explainable and repeatable</h3><p>Every mark comes with a likelihood map that shows why. The same image gives the same result on any computer.</p></div>
+    <div class="card"><h3>Light to run</h3><p>A compact C++ engine with no outside dependencies: about a second for a 768 × 768 weld image on two processor cores, and offline use on your own servers or devices.</p></div>
+  </div>
+  <p class="fine">The method is by Raoul Bianchetti and builds on patent-pending work of the Viscous Time Research Team; the software is developed by Viscous Time Technologies.</p>
+</div></section>
+
+<section id="trial-steps"><div class="wrap">
+  <p class="kicker">The free trial</p>
+  <h2>Fourteen days, your own images, nothing to install</h2>
+  <p class="lead">The trial runs in your web browser on our servers in the EU. Try the built-in sample images first, then your own.</p>
+  <div class="tl">
+    <div><b>Step 1</b><h3>Get your key</h3><p>Request a trial below. We reply with an access key for your team.</p></div>
+    <div><b>Step 2</b><h3>Create an inspection</h3><p>Choose concrete or metal, whether cracks look darker or brighter, and, if you know it, the pixel size for results in millimetres.</p></div>
+    <div><b>Step 3</b><h3>Add up to 20 images</h3><p>Drop in PNG, JPEG or TIFF files, 8 or 16 bit, up to 40 MB each. Most images are done in seconds.</p></div>
+    <div><b>Step 4</b><h3>Read and download</h3><p>Compare each image with the Frangi filter on screen, then download the PDF report, the measurements and the crack masks.</p></div>
+  </div>
+  <div class="rgrid" style="margin-top:64px">
+    <div>
+      <div class="rthumbs"><img src="assets/report-1.jpg" alt="Report summary page with results by image" width="331" height="468" loading="lazy"><img src="assets/report-2.jpg" alt="Report page for one weld image with the marked cracks and the Frangi comparison" width="331" height="468" loading="lazy"><img src="assets/report-3.jpg" alt="Report page for a second weld image" width="331" height="468" loading="lazy"></div>
+      <div class="row"><a class="btn line" href="assets/Viscous_Time_Vision_Sample_Report_Welds.pdf" target="_blank" rel="noopener">Sample report: welds (PDF)</a><a class="btn line" href="assets/Viscous_Time_Vision_Sample_Report_Concrete.pdf" target="_blank" rel="noopener">Sample report: concrete (PDF)</a></div>
+    </div>
+    <div>
+      <h2 style="font-size:30px">What every inspection gives you</h2>
+      <ul class="ticks">
+        <li><b>A clear result per image:</b> crack indicated, possible crack to review, or no crack indicated</li>
+        <li><b>Measurements:</b> number of indications, total and longest length, mean width and marked area, in pixels or millimetres</li>
+        <li><b>A side-by-side check</b> against the Frangi filter on the same image</li>
+        <li><b>A likelihood map</b> that shows how strongly every part of the image looks like a crack</li>
+        <li><b>Downloads:</b> PDF report, measurements as CSV, and crack masks with overlays for your own records or software</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="g2">
+    <div>
+      <p class="kicker">Built to be checked</p>
+      <h2>Results you can verify</h2>
+      <p class="lead" style="font-size:17px">Inspection results are questioned by engineers, clients and auditors. Each one can be traced and reproduced.</p>
+      <div class="chk">
+        <div><span class="ic"></span><div><h3>Same image, same result</h3><p>The method is fixed and contains no randomness: an image analysed twice gives the same marks and measurements.</p></div></div>
+        <div><span class="ic"></span><div><h3>A standard method beside it</h3><p>Every image is also run through the Frangi filter, so you can see the difference on your own surfaces, not only on ours.</p></div></div>
+        <div><span class="ic"></span><div><h3>Masks, not only numbers</h3><p>You can download the exact pixels marked as crack for every image and check them in any image program.</p></div></div>
+        <div><span class="ic"></span><div><h3>Public benchmarks</h3><p>The test data above are public, with expert markings, so the comparison can be repeated.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="kicker">Your images</p>
+      <h2>Used for your inspection, then deleted</h2>
+      <ul class="ticks" style="margin-top:22px">
+        <li><b>Hosted in the EU</b> (Stockholm), over an encrypted connection</li>
+        <li><b>Uploaded images are deleted</b> as soon as they have been analysed</li>
+        <li><b>Results are deleted</b> when you delete them or when the trial ends</li>
+        <li><b>Never used to train</b> or tune the software without your written permission</li>
+        <li><b>Only you</b> can see your inspections; we never sell or share them</li>
+        <li><b>No advertising cookies</b> or trackers on this page or the trial site</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker">Working together</p>
+  <h2>From a free trial to your own installation</h2>
+  <p class="lead">Start small and decide on evidence from your own images.</p>
+  <div class="path">
+    <div class="card main"><span class="tag">Free</span><h3>14-day trial</h3><p>Hosted, on your own images.</p><ul><li>Up to 200 of your images</li><li>Concrete and metal settings</li><li>PDF, CSV and masks</li></ul></div>
+    <div class="card"><span class="tag mute">Under NDA</span><h3>Pilot</h3><p>A project on your image sets with our team.</p><ul><li>Checked against your inspectors' findings</li><li>Settings for your materials and cameras</li><li>Results for your engineers and clients</li></ul></div>
+    <div class="card"><span class="tag mute">Licence</span><h3>Hosted, on your servers or built in</h3><p>For everyday use.</p><ul><li>Hosted service or your own servers, online or offline</li><li>Software library to build into your inspection software, drones or robots</li><li>Updates and support included</li></ul></div>
+  </div>
+  <div class="expect">
+    <div><h2>What to expect</h2><p class="lead" style="font-size:16px;margin-top:6px">Details are set out in your trial, pilot and licence agreements.</p></div>
+    <div class="eg">
+      <div class="ei"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Support around the clock*</h3><p>Questions go straight to the engineers who built the engine, by e-mail, any day.</p></div></div>
+      <div class="ei"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><div><h3>Updates included</h3><p>Improvements come with your licence. Each new version is checked against the public benchmarks before release.</p></div></div>
+      <div class="ei"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span><div><h3>Your images stay yours</h3><p>Used only for your inspections, sent over an encrypted connection, deleted after analysis, never used for training without permission.</p></div></div>
+      <div class="ei"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><h3>Nothing to install</h3><p>The trial runs in a web browser on our secure servers in the EU. Your team needs only the access key and its images.</p></div></div>
+      <div class="ei"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/></svg></span><div><h3>Fits your systems</h3><p>Masks and CSV work with your GIS, asset-management and reporting tools; the engine can also run inside your own software.</p></div></div>
+      <div class="ei"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></span><div><h3>Built to your specification</h3><p>New materials, X-ray or thermal images, batch processing and installation on your own servers can be scoped as custom work. Just ask.</p></div></div>
+    </div>
+  </div>
+  <p class="fine">*Support is available around the clock; response times for your plan are set in your licence.</p>
+</div></section>
+
+<section id="trial" class="gray"><div class="wrap">
+  <div class="fwrap">
+    <div>
+      <p class="kicker">Free trial</p>
+      <h2>Request a 14-day trial</h2>
+      <p class="lead" style="font-size:18px">Trials are for inspection companies, asset owners, engineering consultancies, fabricators, laboratories and survey companies. Tell us about the images you work with. We reply with your access key.</p>
+      <ul class="ticks">
+        <li>Up to 200 of your own images, plus the samples</li>
+        <li>Concrete and metal settings, 8- and 16-bit images</li>
+        <li>PDF report, measurements and crack masks to keep</li>
+        <li>Your images are deleted after analysis</li>
+      </ul>
+      <p class="dnote" style="margin-top:18px">Already have a key? <a href="https://trial.vision.vtt-tech.com/">Sign in to your trial</a>.</p>
+    </div>
+    <div>
+      <form class="req" id="reqForm">
+        <div class="fg">
+          <div><label for="fCo">Company</label><input id="fCo" required autocomplete="organization"></div>
+          <div><label for="fName">Your name</label><input id="fName" required autocomplete="name"></div>
+          <div><label for="fRole">Job title</label><input id="fRole" autocomplete="organization-title"></div>
+          <div><label for="fMail">Work e-mail</label><input id="fMail" type="email" required autocomplete="email"></div>
+          <div><label for="fCountry">Country</label><input id="fCountry" autocomplete="country-name"></div>
+          <div><label for="fType">Sector</label><select id="fType"><option>Bridges, tunnels and buildings</option><option>Welding and fabrication</option><option>Aerospace and maintenance</option><option>Energy, pipelines and plants</option><option>Laboratory or research</option><option>Drone or survey services</option><option>Other</option></select></div>
+          <div class="full"><label for="fImg">Images you work with</label><select id="fImg"><option>Photos of concrete, masonry or stone</option><option>Photos of welds or metal parts</option><option>Microscope images (micrographs)</option><option>X-ray or CT images</option><option>A mix of these</option><option>Other</option></select></div>
+          <div class="full"><label for="fVol">How many images a month, roughly</label><input id="fVol" placeholder="e.g. 500 drone photos a month"></div>
+          <div class="full"><label for="fMsg">Anything else</label><textarea id="fMsg" placeholder="e.g. typical crack width, camera or microscope, the defects you look for"></textarea></div>
+          <div class="full"><label class="consent"><input type="checkbox" id="fOk" required> <span>I agree that Viscous Time Technologies may contact me about this request, as described in the <a href="https://trial.vision.vtt-tech.com/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label></div>
+          <div class="full"><button class="btn primary" type="submit">Send request</button>
+            <p class="dnote">Your e-mail program opens with the request filled in. If it does not, the next screen lets you copy the request to <a href="mailto:info.vision@vtt-tech.com">info.vision@vtt-tech.com</a>.</p></div>
+        </div>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <h3>Your request is ready</h3>
+        <p style="margin:6px 0 0;color:var(--ink2)">Your e-mail program should have opened with it. If nothing opened, copy the text below and send it to <b>info.vision@vtt-tech.com</b>.</p>
+        <pre id="sentText"></pre>
+        <div class="row"><button class="btn primary" type="button" id="copyBtn">Copy the request</button><a class="btn line" id="mailAgain" href="#">Open e-mail again</a><button class="btn line" type="button" id="editBtn">Edit</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <p class="kicker">Questions</p>
+  <h2>Questions inspection teams ask</h2>
+  <div style="margin-top:20px" id="faq">
+    <details><summary>What does Viscous Time Vision find?</summary><p>Thin, line-shaped defects in images: hairline and wider cracks in concrete, masonry and stone, and surface cracks in welds, castings and machined metal. It marks them, measures them and gives each image a result: crack indicated, possible crack to review, or no crack indicated.</p></details>
+    <details><summary>How is it different from deep-learning crack detectors?</summary><p>Deep-learning models must be trained on thousands of labelled images and often stumble on surfaces they were not trained on. Viscous Time Vision needs no training data: it uses a fixed method built on patent-pending work, gives the same result every time, shows a likelihood map that explains each mark, and runs on ordinary processors without a graphics card.</p></details>
+    <details><summary>Has it been tested?</summary><p>Yes, on public datasets with expert pixel markings: hairline concrete cracks from bridges and tunnels (NCCD-PF) and hot cracks in steel welds (BAM). It agrees with the experts about twice as well as the Frangi filter and better than the Sato, Meijering and top-hat filters, and it marks far less of crack-free surfaces. The figures are under Tested on this page.</p></details>
+    <details><summary>What images work best?</summary><p>Images in which the cracks you care about are at least about 2 pixels wide, taken square to the surface with even light. Photos, drone images, micrographs and scans all work, in PNG, JPEG, TIFF (8 or 16 bit), BMP, WebP or PGM. Heavily compressed images blur fine cracks, so use the original files where you can.</p></details>
+    <details><summary>Can it measure cracks in millimetres?</summary><p>Yes. Give the pixel size (millimetres per pixel) when you create an inspection, and lengths and widths are reported in millimetres. A ruler or scale bar in one image is the easiest way to find it. Widths are upper estimates, so measure critical cracks with a crack gauge or microscope.</p></details>
+    <details><summary>Does it work on X-ray, CT or dye-penetrant images?</summary><p>You can choose whether cracks look darker or brighter than the surface, which covers dye-penetrant and fluorescent images and many X-ray images. The public benchmarks so far are concrete photos and weld micrographs; for X-ray, CT or thermal images we suggest a pilot on your own data.</p></details>
+    <details><summary>Is it a certified inspection method?</summary><p>No. It is a screening and measurement aid for trained inspectors. Decisions about safety, repair, acceptance and compliance stay with your inspectors and the standards you work to.</p></details>
+    <details><summary>Can it run on our own servers, offline or inside our software?</summary><p>Yes. The engine is a compact C++ library with no outside dependencies. Under licence it can run as a hosted service, on your own servers with no internet connection, or inside your inspection software, drones and robots.</p></details>
+    <details><summary>Who can see our images?</summary><p>Only your team, through your access key. Uploaded images are deleted as soon as they have been analysed, results are deleted when you delete them or when the trial ends, and we never use your images to train or tune the software without your written permission. The trial runs on servers in the EU.</p></details>
+    <details><summary>Is it for medical images?</summary><p>No. Viscous Time Vision is for industrial and structural inspection. Retinal images appear on this page only as a research benchmark for tracing faint lines; the software is not for clinical or diagnostic use.</p></details>
+    <details><summary>How is it priced?</summary><p>The trial is free. Pilots and licences are quoted for your volume of images and the way you want to run it: hosted, on your own servers, or built into your software. Write to info.vision@vtt-tech.com.</p></details>
+    <details><summary>Are the example images real?</summary><p>Yes. They come from two public datasets with expert crack markings, published under the Creative Commons Attribution 4.0 licence: NCCD-PF (AGH University of Krakow) and the BAM hot-cracking dataset (Bundesanstalt für Materialforschung und -prüfung). Every result on this page is the engine's own output.</p></details>
+  </div>
+</div></section>
+</main>
+
+<a class="btn primary mcta" href="#trial">Request a free trial</a>
+
+<footer><div class="wrap">
+  <div class="fl">
+    <div><b>Viscous Time Vision</b><br>by Viscous Time Technologies<br>Crack detection and measurement for concrete, welds and metal surfaces.<br>Method by Raoul Bianchetti; software developed by Viscous Time Technologies. Built on patent-pending methods.</div>
+    <div><a href="mailto:info.vision@vtt-tech.com">info.vision@vtt-tech.com</a><br><a href="https://trial.vision.vtt-tech.com/">Trial sign-in</a> · <a href="https://trial.vision.vtt-tech.com/terms">Trial terms</a> · <a href="https://trial.vision.vtt-tech.com/privacy">Privacy notice</a><br><a href="https://vtt-tech.com/software">All software</a> · <a href="https://vtt-tech.com/">vtt-tech.com</a></div>
+  </div>
+  <p class="src">Example and test data: NCCD-PF, K. Tomaszkiewicz and T. Owerko, AGH University of Krakow, Scientific Data 10 (2023), doi:10.1038/s41597-023-02839-z, CC BY 4.0. BAM hot-cracking dataset, P. Liepold, A. Kromm and T. Kannengiesser, Bundesanstalt für Materialforschung und -prüfung, Zenodo (2025), doi:10.5281/zenodo.16919145, CC BY 4.0. Research benchmark: CHASE_DB1, Kingston University, M. M. Fraz et al., IEEE Transactions on Biomedical Engineering 59 (2012). Frangi, Sato, Meijering and top-hat are published methods from the scientific literature.</p>
+</div></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const D = {"c1":{"mat":"concrete","w":224,"h":224,"level":"crack","vtt":{"count":3,"total_px":290.0,"area_pct":1.754},"frangi":{"count":2,"total_px":238.9,"area_pct":1.238},"expert_px":523,"pr_vtt":0.802,"pr_frangi":0.542},"c2":{"mat":"concrete","w":224,"h":224,"level":"crack","vtt":{"count":4,"total_px":350.2,"area_pct":2.079},"frangi":{"count":3,"total_px":336.4,"area_pct":1.776},"expert_px":470,"pr_vtt":0.597,"pr_frangi":0.229},"c3":{"mat":"concrete","w":224,"h":224,"level":"none","vtt":{"count":0,"total_px":0.0,"area_pct":0.0},"frangi":{"count":9,"total_px":7295.1,"area_pct":34.724},"expert_px":0,"pr_vtt":null,"pr_frangi":null},"w1":{"mat":"metal","w":768,"h":768,"level":"crack","vtt":{"count":5,"total_px":622.8,"area_pct":0.653},"frangi":{"count":20,"total_px":2113.3,"area_pct":2.533},"expert_px":3421,"pr_vtt":0.846,"pr_frangi":0.349},"w2":{"mat":"metal","w":768,"h":768,"level":"crack","vtt":{"count":7,"total_px":892.0,"area_pct":0.818},"frangi":{"count":4,"total_px":371.0,"area_pct":0.342},"expert_px":4340,"pr_vtt":0.794,"pr_frangi":0.314},"w3":{"mat":"metal","w":768,"h":768,"level":"possible","vtt":{"count":11,"total_px":395.5,"area_pct":0.289},"frangi":{"count":5,"total_px":394.5,"area_pct":0.445},"expert_px":0,"pr_vtt":null,"pr_frangi":null}};
+  const LV = { crack: 'Crack indicated', possible: 'Possible crack: review', none: 'No crack indicated' };
+  const LAB = { vtt: 'Viscous Time Vision', frangi: 'Frangi filter', heat: 'Likelihood map', expert: "Expert's marking" };
+
+  // ---------- compare slider
+  function slider(el) {
+    const set = p => { p = Math.max(0, Math.min(100, p)); el.querySelector('.tp').style.clipPath = `inset(0 0 0 ${p}%)`;
+      el.querySelector('.ln').style.left = p + '%'; el.querySelector('.kn').style.left = p + '%'; el.setAttribute('aria-valuenow', Math.round(p)); el._p = p; };
+    const at = e => { const r = el.getBoundingClientRect(); set(100 * (e.clientX - r.left) / r.width); };
+    let drag = false;
+    el.addEventListener('pointerdown', e => { drag = true; el.setPointerCapture(e.pointerId); at(e); });
+    el.addEventListener('pointermove', e => { if (drag) at(e); else if (e.pointerType === 'mouse') at(e); });
+    el.addEventListener('pointerup', () => drag = false); el.addEventListener('pointercancel', () => drag = false);
+    el.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { set(el._p - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(el._p + 5); e.preventDefault(); } });
+    set(50); return set;
+  }
+  function tabs(group, on) {
+    group.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); on(b.dataset.v);
+    }));
+  }
+  const pct = x => x.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + '%';
+
+  // ---------- hero
+  const hs = slider($('heroCmp')), w1 = D.w1;
+  const HN = { vtt: 'Only the cracks are marked. The Frangi filter, a widely used standard method, also marks the regular solidification ripples of the weld.',
+               frangi: 'The Frangi filter marks the cracks but also many of the regular solidification ripples of the weld bead.',
+               expert: 'The crack pixels traced by the dataset\'s experts, the reference both methods are scored against.' };
+  tabs(document.querySelector('#hero .vtabs'), v => {
+    $('heroCmp').querySelector('.tp').src = `assets/ex/w1_${v}.jpg`; $('heroLab').textContent = LAB[v];
+    if (v === 'expert') { $('hm1').textContent = '1.00'; $('hm2').textContent = pct(100 * w1.expert_px / (w1.w * w1.h)); }
+    else { const m = v === 'vtt' ? w1.vtt : w1.frangi; $('hm1').textContent = (v === 'vtt' ? w1.pr_vtt : w1.pr_frangi).toFixed(2); $('hm2').textContent = pct(m.area_pct); }
+    $('heroNote').textContent = HN[v] + ' Image: BAM hot-cracking dataset, CC BY 4.0.';
+  });
+  ['vtt', 'frangi', 'expert'].forEach(v => { const i = new Image(); i.src = `assets/ex/w1_${v}.jpg`; });
+
+  // ---------- explorer
+  const EX = [
+    ['c1', 'Concrete 1', 'Hairline crack among bugholes', 'A crack under 0.3 mm wide runs between round bugholes. Viscous Time Vision follows the crack and leaves the bugholes unmarked.'],
+    ['c2', 'Concrete 2', 'Hairline crack on a pitted surface', 'A faint crack crosses a surface full of small pores. Viscous Time Vision traces more of it, and agrees with the experts far better than the Frangi filter.'],
+    ['c3', 'Concrete 3', 'No crack: pores and stains', 'There is no crack in this tile, only pores, stains and rough texture. The Frangi filter marks a third of the surface; Viscous Time Vision marks nothing.'],
+    ['w1', 'Weld 1', 'Hot cracks across the ripples', 'Hot cracks cut across the regular solidification ripples of the weld bead. The Frangi filter also marks the ripples; Viscous Time Vision keeps to the cracks.'],
+    ['w2', 'Weld 2', 'Several short hot cracks', 'Several short hot cracks near the weld centre. Viscous Time Vision finds more of their length and agrees with the experts more than twice as well.'],
+    ['w3', 'Weld 3', 'No crack: strong ripples', 'A crack-free weld with deep ripples, the hardest case for line filters. Viscous Time Vision marks a few short traces as a possible crack to review, and less of the surface than the Frangi filter.'],
+  ];
+  let cur = 'w1', view = 'vtt';
+  const es = slider($('exCmp'));
+  $('thumbs').innerHTML = EX.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}"><img src="assets/ex/${k}_orig.jpg" alt="" width="120" height="120" loading="lazy"><span>${t}</span></button>`).join('');
+  const len = x => x.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' px';
+  function exShow() {
+    const d = D[cur], e = EX.find(x => x[0] === cur), c = $('exCmp');
+    c.querySelector('.bt').src = `assets/ex/${cur}_orig.jpg`; c.querySelector('.tp').src = `assets/ex/${cur}_${view}.jpg`;
+    c.querySelector('.bt').alt = `${e[1]}: ${e[2]}`; c.querySelector('.tp').alt = `${e[1]} with ${LAB[view]}`;
+    $('exLabR').textContent = LAB[view];
+    const pr = d.pr_vtt != null ? `<tr><td>Agreement with experts</td><td class="v">${d.pr_vtt.toFixed(2)}</td><td>${d.pr_frangi.toFixed(2)}</td></tr>` : `<tr><td>Expert crack pixels</td><td class="v">none</td><td>none</td></tr>`;
+    $('exPanel').innerHTML = `<span class="lvl ${d.level}">${LV[d.level]}</span><h3>${e[1]}: ${e[2]}</h3><p>${e[3]}</p>
+      <table class="mt"><thead><tr><th></th><th>Viscous Time Vision</th><th>Frangi filter</th></tr></thead><tbody>${pr}
+      <tr><td>Separate indications</td><td class="v">${d.vtt.count}</td><td>${d.frangi.count}</td></tr>
+      <tr><td>Total length marked</td><td class="v">${len(d.vtt.total_px)}</td><td>${len(d.frangi.total_px)}</td></tr>
+      <tr><td>Surface marked</td><td class="v">${pct(d.vtt.area_pct)}</td><td>${pct(d.frangi.area_pct)}</td></tr></tbody></table>
+      <p class="fine">${d.mat === 'metal' ? 'Weld micrograph, 768 × 768 pixels, metal setting.' : 'Concrete tile, 224 × 224 pixels, concrete setting.'} Agreement is the precision–recall area against the expert marking (1 = perfect). Lengths are in image pixels.</p>`;
+  }
+  $('thumbs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    cur = b.dataset.k; $('thumbs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); exShow();
+  }));
+  tabs($('exTabs'), v => { view = v; exShow(); });
+  exShow();
+
+  // ---------- bars animate in
+  document.querySelectorAll('[data-bars]').forEach(el => {
+    const rows = JSON.parse(el.dataset.bars), mx = Math.max(...rows.map(r => r[1]));
+    el.innerHTML = rows.map(r => `<div class="bar${r[2] ? ' eng' : ''}"><span>${r[0]}</span><span class="tr"><i data-w="${(100 * r[1] / mx).toFixed(1)}"></i></span><b>${r[1].toFixed(3)}</b></div>`).join('');
+  });
+  const grow = () => document.querySelectorAll('.bar .tr i').forEach(i => i.style.width = i.dataset.w + '%');
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { grow(); io.disconnect(); } }, { threshold: .25 }); io.observe($('tested')); }
+  else grow();
+
+  // ---------- trial request
+  const v = id => $(id).value.trim();
+  let mailUrl = '';
+  $('reqForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const body = [`Company: ${v('fCo')}`, `Name: ${v('fName')}`, `Job title: ${v('fRole')}`, `Work e-mail: ${v('fMail')}`, `Country: ${v('fCountry')}`,
+      `Sector: ${v('fType')}`, `Images: ${v('fImg')}`, `Images a month: ${v('fVol')}`, '', v('fMsg'), '', 'I agree that Viscous Time Technologies may contact me about this request.'].join('\n');
+    const subj = 'Trial request: Viscous Time Vision - ' + v('fCo');
+    mailUrl = `mailto:info.vision@vtt-tech.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    $('sentText').textContent = 'To: info.vision@vtt-tech.com\nSubject: ' + subj + '\n\n' + body;
+    $('mailAgain').href = mailUrl;
+    $('reqForm').hidden = true; $('sent').hidden = false;
+    location.href = mailUrl;
+  });
+  $('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('sentText').textContent); $('copyBtn').textContent = 'Copied'; }
+    catch (x) { const r = document.createRange(); r.selectNodeContents($('sentText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+  $('editBtn').addEventListener('click', () => { $('reqForm').hidden = false; $('sent').hidden = true; });
+  const mc = document.querySelector('.mcta'), seen = new Set();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); mc.style.display = seen.size ? 'none' : ''; });
+    [document.querySelector('.hero .row'), $('trial')].forEach(el => io.observe(el));
+  }
+})();
+</script>
+<script>(function(){try{if(location.hostname!=="vision.vtt-tech.com"||navigator.doNotTrack==="1")return;var b=JSON.stringify({s:"vision",p:location.pathname,r:document.referrer,w:screen.width,t:(Intl.DateTimeFormat().resolvedOptions().timeZone||""),l:navigator.language||""});if(navigator.sendBeacon){navigator.sendBeacon("https://stats.vtt-tech.com/h",b)}else{fetch("https://stats.vtt-tech.com/h",{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}})();</script>
+</body>
+</html>
