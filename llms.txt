@@ -1,11 +1,11 @@
 # Viscous Time Vision by Viscous Time Technologies
 
-> Crack detection and measurement software for images of concrete, welds and metal surfaces. It marks hairline and wider cracks and measures their count, length and width, while ignoring the round pores, bugholes, stains and regular surface texture (such as weld ripples) that make standard line filters raise false alarms. Every image is also analysed with the Frangi filter for comparison. It needs no training data, gives the same result every time, and runs on ordinary processors. Method by Raoul Bianchetti; software developed by Viscous Time Technologies, built on patent-pending methods.
+> Detection and measurement software for faint, thin lines in images: hairline cracks for industrial inspection, and fine blood vessels for biomedical research (research use only). Free trials for both fields. For industrial inspection, it is crack detection and measurement software for images of concrete, welds and metal surfaces. It marks hairline and wider cracks and measures their count, length and width, while ignoring the round pores, bugholes, stains and regular surface texture (such as weld ripples) that make standard line filters raise false alarms. Every image is also analysed with the Frangi filter for comparison. It needs no training data, gives the same result every time, and runs on ordinary processors. Method by Raoul Bianchetti; software developed by Viscous Time Technologies, built on patent-pending methods.
 
 ## One engine, two fields
 
-- Industrial inspection (available now, free 14-day trial): cracks in concrete, welds and metal.
-- Biomedical imaging (with research partners): fine blood vessels in retinal images; closer to the experts than all four standard filters on 28 of 28 images of the CHASE_DB1 benchmark, close to the level at which two experts agree with each other (best match 0.69 against 0.78 between two experts).
+- Industrial inspection (free 14-day trial): cracks in concrete, welds and metal.
+- Biomedical research (free research trial on request, research use only, de-identified images; not for diagnosis or treatment; medical products through partnerships towards certification): fine blood vessels in retinal images; closer to the experts than all four standard filters on 28 of 28 images of the CHASE_DB1 benchmark, close to the level at which two experts agree with each other (best match 0.69 against 0.78 between two experts).
 
 ## Who it is for (industrial inspection)
 
@@ -25,7 +25,7 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 - Crack-free concrete surface marked by mistake: 0.37% (Frangi 7.7%).
 - Biomedical research benchmark (retinal blood vessels, CHASE_DB1): 0.706 vs Frangi 0.632.
 
-## Free 14-day trial
+## Free 14-day trials (industrial inspection or biomedical research)
 
 - Hosted at https://trial.vision.vtt-tech.com (servers in the EU); request a key at https://vision.vtt-tech.com/#trial or info.vision@vtt-tech.com
 - Up to 200 of the user's own images, plus built-in sample images; up to 20 images per inspection
@@ -37,7 +37,6 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 ## Sample reports
 
 - [Executive summary (PDF, 3 pages)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Executive_Summary.pdf)
-- [Two-minute demo video](https://vision.vtt-tech.com/#demo)
 - Sample inspection report: on request from info.vision@vtt-tech.com
 - Software developed by Viscous Time Technologies, based on patent-pending methods by Raoul Bianchetti.
 
