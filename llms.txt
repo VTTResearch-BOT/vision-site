@@ -9,7 +9,7 @@
 - Failure-analysis and materials laboratories (micrographs)
 - Drone and robotic survey companies (large image sets)
 
-It is not a certified inspection method and does not replace inspectors or procedures. It is not for medical or clinical use.
+It is a screening and measurement aid for trained inspectors; decisions stay with the inspection team, its procedures and the standards it works to. Next: biomedical imaging, where the same method traces faint, branching lines such as blood vessels; research groups and medical-technology partners are welcome to discuss collaborations, testing and certification.
 
 ## Tested on public expert-labelled data
 
@@ -18,7 +18,7 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 - NCCD-PF hairline concrete cracks (40 cracked tiles, 15 crack-free; CC BY 4.0): Viscous Time Vision 0.567; Frangi 0.273; top-hat 0.247; Sato 0.246; Meijering 0.230. Better than Frangi on 39 of 40 tiles. Image-level detection (cracked vs crack-free): 0.91 (Frangi 0.24).
 - BAM hot cracks in TIG welds (10 cracked micrographs, 2 crack-free; CC BY 4.0): Viscous Time Vision 0.845; Frangi 0.455; Sato 0.380; Meijering 0.339; top-hat 0.278. Better than Frangi on 10 of 10. Image-level detection: 1.00 (Frangi 0.65).
 - Crack-free concrete surface marked by mistake: 0.37% (Frangi 7.7%).
-- Research benchmark only (retinal vessels, CHASE_DB1): 0.706 vs Frangi 0.632; not for clinical or diagnostic use.
+- Biomedical research benchmark (retinal blood vessels, CHASE_DB1): 0.706 vs Frangi 0.632.
 
 ## Free 14-day trial
 
@@ -31,8 +31,10 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 
 ## Sample reports
 
-- [Sample report: welds (PDF)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Sample_Report_Welds.pdf)
-- [Sample report: concrete (PDF)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Sample_Report_Concrete.pdf)
+- [Executive summary (PDF, 2 pages)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Executive_Summary.pdf)
+- [Two-minute demo video](https://vision.vtt-tech.com/#demo)
+- Sample inspection report: on request from info.vision@vtt-tech.com
+- Software developed by Viscous Time Technologies, based on patent-pending methods by Raoul Bianchetti.
 
 ## Licensing
 
