@@ -33,6 +33,7 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 - PNG, JPEG, TIFF (8 or 16 bit), BMP, WebP, PGM/PPM, up to 40 MB each
 - Industrial results: crack indicated / possible crack / no crack indicated per image; count, total and longest length, mean width, marked area; comparison with the Frangi filter; likelihood map; PDF report, CSV measurements, crack masks
 - Biomedical research trial: for universities, hospital research departments and medical-technology companies; the user confirms research use and uploads only de-identified images. Retinal vessel setting for retinal photographs (fundus images): the eye area is found automatically; results per image are vessel area, total vessel length, branch points and a comparison with the Frangi filter, with a PDF report marked research use only, CSV measurements and vessel masks. Other vessel images (microscope, angiography) on request: the research team checks how the engine fits them.
+- Retinal image size: best with the round camera field at least 600 pixels across (fundus cameras usually give 1,000 pixels or more); reliable down to about 400 pixels; below about 300 pixels the finest vessels are lost. Small images are flagged in the report.
 - Uploaded images are deleted after analysis; results when deleted or when the trial ends
 
 ## Demo video
