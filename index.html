@@ -137,6 +137,8 @@ section.dark h2,section.dark h3{color:#fff}section.dark .lead{color:var(--dim)}s
 .vlist li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:var(--ink2)}
 .vlist li b{color:var(--ink);font-weight:600}
 .vlist .t{flex:none;font:600 13px/1.9 var(--sans);color:var(--acc2);width:42px}
+.vlist li{cursor:pointer}.vlist li:hover b{color:var(--acc2)}
+.frame.playing .play{display:none}
 /* explorer */
 .ex{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start}
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 22px}
@@ -413,7 +415,7 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="assets/logo.svg" alt="Viscous Time Technologies" width="123" height="32"><span>Viscous Time Vision</span></a>
-  <nav aria-label="Sections"><a href="#fields">Two fields</a><a href="#see">Industrial</a><a href="#tested">Tested</a><a href="#biomedical">Biomedical</a><a href="#trial-steps">The trial</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Sections"><a href="#fields">Two fields</a><a href="#demo">Demo</a><a href="#see">Industrial</a><a href="#tested">Tested</a><a href="#biomedical">Biomedical</a><a href="#trial-steps">The trial</a><a href="#questions">Questions</a></nav>
   <a class="signin" href="https://trial.vision.vtt-tech.com/">Trial sign-in</a>
   <a class="btn primary" href="#trial">Request a trial</a>
 </div></header>
@@ -504,15 +506,22 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
 
 <section id="demo"><div class="wrap">
   <div class="vgrid">
-    <div class="frame soon">
-      <img src="assets/demo_poster.jpg" alt="" width="1280" height="720" loading="lazy">
-      <div class="soonlab"><span>Video coming soon</span></div>
+    <div class="frame" id="demoFrame">
+      <video id="demoVid" playsinline controls preload="none" poster="assets/demo_poster.jpg" aria-label="Viscous Time Vision demo video, 2 minutes 55 seconds"></video>
+      <button class="play" id="demoPlay" type="button" aria-label="Play the demo video (2:55)"><i></i><span>Play the demo · 2:55</span></button>
     </div>
     <div>
       <p class="kicker">Demo video</p>
-      <h2>Coming soon: see it work, start to finish</h2>
-      <p class="lead" style="font-size:18px;margin:0 0 22px">A short film of both fields is in production: real weld, concrete and retinal images, how they compare with a standard method, and both free trials, from upload to report.</p>
-      <a class="btn primary" href="#trial">Request a free trial</a>
+      <h2>See it work, start to finish</h2>
+      <p class="lead" style="font-size:18px;margin:0 0 18px">Real weld, concrete and retinal images, compared with a standard method, then both free trials, from upload to report. With sound.</p>
+      <ul class="vlist" id="chapters">
+        <li><span class="t">0:00</span><span><b>One engine, two fields</b>: the problem with faint lines</span></li>
+        <li><span class="t">0:35</span><span><b>Welds and concrete</b>, next to the Frangi filter</span></li>
+        <li><span class="t">1:00</span><span><b>Retinal vessels</b> for biomedical research</span></li>
+        <li><span class="t">1:16</span><span><b>Tested</b> against experts' markings</span></li>
+        <li><span class="t">1:46</span><span><b>The industrial trial</b>, from upload to report</span></li>
+        <li><span class="t">2:12</span><span><b>The biomedical research trial</b>, research use only</span></li>
+      </ul>
     </div>
   </div>
 </div></section>
@@ -929,6 +938,26 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
   }
   blink($('exTabs'), setEx);
   blink($('rTabs'), setR);
+
+  // demo video (streamed in short pieces; Safari plays them natively, other browsers through hls.js)
+  (() => {
+    const v = $('demoVid'), btn = $('demoPlay'); if (!v) return;
+    let ready = null;
+    const SRC = 'media/demo/demo.m3u8';
+    const load = () => ready || (ready = new Promise(res => {
+      if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = SRC; return res(); }
+      const sc = document.createElement('script'); sc.src = 'assets/hls.min.js';
+      sc.onload = () => { if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.loadSource(SRC); h.attachMedia(v); h.on(Hls.Events.MANIFEST_PARSED, () => res()); } else { v.src = SRC; res(); } };
+      sc.onerror = () => { v.src = SRC; res(); };
+      document.head.appendChild(sc);
+    }));
+    const play = async at => { $('demoFrame').classList.add('playing'); await load(); if (at != null) v.currentTime = at; v.play().catch(() => {}); };
+    btn.addEventListener('click', () => play());
+    document.querySelectorAll('#chapters li').forEach(li => li.addEventListener('click', () => {
+      const [m, s2] = li.querySelector('.t').textContent.split(':').map(Number); play(m * 60 + s2);
+      $('demoFrame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+  })();
 
   // bars
   document.querySelectorAll('[data-bars]').forEach(el => {
