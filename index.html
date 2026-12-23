@@ -89,6 +89,8 @@ section.dark h2,section.dark h3{color:#fff}section.dark .lead{color:var(--dim)}s
 .vtabs button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#fff}
 .live .vtabs button{background:#1B2A31;border-color:#34484F;color:#C9D4D8}
 .live .vtabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.vtabs .blink{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border-style:dashed}
+.vtabs .blink[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;border-style:solid}
 .vtabs button .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
 .cmp{position:relative;aspect-ratio:1;background:#0E171C;border-radius:9px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -211,10 +213,11 @@ table.lt tr.res td{color:var(--ink3)}
 .bio .pts{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
 .bio .pts li{padding-left:28px;position:relative;color:var(--ink2);font-size:16.5px}
 .bio .pts li::before{content:"";position:absolute;left:3px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
-.bio .ill{max-width:460px;margin:0 auto;width:100%}
-.bio .ill img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(22,35,42,.25))}
-.bio .ill p{text-align:center;font-size:12.5px;color:var(--ink3);margin:10px 0 0}
-@media (max-width:1000px){.biog{grid-template-columns:1fr}.bio .ill{max-width:320px}}
+.bio .ill{max-width:520px;margin:0 auto;width:100%}
+.bio .ill .cmp{box-shadow:0 24px 40px rgba(22,35,42,.25);background:#000}
+.bio .ill p{font-size:14px;color:var(--ink2);margin:12px 0 0;line-height:1.5}
+.bio .ill p.cred{font-size:12px;color:var(--ink3);margin-top:8px}
+@media (max-width:1000px){.biog{grid-template-columns:1fr}.bio .ill{max-width:560px}}
 @media (max-width:640px){.bnum{flex-wrap:wrap;gap:18px}.bnum .note{border-left:0;padding-left:0;flex-basis:100%}}
 /* trial */
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;position:relative}
@@ -406,7 +409,8 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
         <button type="button" data-v="frangi" aria-pressed="false"><span class="sw" style="background:var(--crack)"></span>Frangi filter</button>
         <button type="button" data-v="heat" aria-pressed="false"><span class="sw" style="background:linear-gradient(90deg,#0E3C48,#28AFA0,#FAEB78)"></span>Likelihood map</button>
         <button type="button" data-v="expert" aria-pressed="false"><span class="sw" style="background:var(--expert)"></span>Expert's marking</button>
-      </div>
+      
+        <button type="button" class="blink" aria-pressed="false" title="Flip between Viscous Time Vision and the Frangi filter"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Blink</span></button></div>
       <div class="cmp" id="exCmp" tabindex="0" role="slider" aria-label="Drag to compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <img class="bt" alt="" width="640" height="640" loading="lazy"><img class="tp" alt="" width="640" height="640" loading="lazy">
         <span class="ln"></span><span class="kn">‹ ›</span><span class="lab l" id="exLabL">Image</span><span class="lab r" id="exLabR">Viscous Time Vision</span>
@@ -492,7 +496,21 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
       </ul>
       <a class="btn primary" href="mailto:info.vision@vtt-tech.com?subject=Biomedical%20collaboration%3A%20Viscous%20Time%20Vision&amp;body=Organisation%3A%20%0AName%3A%20%0AJob%20title%3A%20%0AImages%20you%20work%20with%3A%20">Talk to us about a collaboration</a>
     </div>
-    <div class="ill"><img src="assets/vessels.svg" alt="Illustration of faint branching lines, such as blood vessels" width="640" height="640" loading="lazy"><p>Illustration</p></div>
+    <div class="ill">
+      <div class="vtabs" id="rTabs" role="group" aria-label="Compare the retinal image with">
+        <button type="button" data-v="vtt" aria-pressed="true"><span class="sw" style="background:#40F0E2"></span>Viscous Time Vision</button>
+        <button type="button" data-v="frangi" aria-pressed="false"><span class="sw" style="background:#40F0E2"></span>Frangi filter</button>
+        <button type="button" data-v="expert" aria-pressed="false"><span class="sw" style="background:#FFE240"></span>Expert's tracing</button>
+      
+        <button type="button" class="blink" aria-pressed="false" title="Flip between Viscous Time Vision and the Frangi filter"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Blink</span></button></div>
+      <div class="cmp" id="rCmp" tabindex="0" role="slider" aria-label="Drag to compare the retinal image with the result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="bt" src="assets/ex/r_orig.jpg" alt="Retinal photograph from the CHASE_DB1 research dataset" width="720" height="720" loading="lazy">
+        <img class="tp" src="assets/ex/r_vtt.jpg" alt="The same image with the vessels traced by Viscous Time Vision" width="720" height="720" loading="lazy">
+        <span class="ln"></span><span class="kn">‹ ›</span><span class="lab l">Image</span><span class="lab r" id="rLab">Viscous Time Vision</span>
+      </div>
+      <p id="rNote">This image: 0.70 for Viscous Time Vision against 0.62 for the Frangi filter, with far fewer stray specks between the vessels.</p>
+      <p class="cred">Image: Barman, S., Hoppe, A., Remagnino, P., Fraz, M. M., Uyyanonvara, B., Rudnicka, A. R., Owen, C. G. (2012). CHASE_DB1 retinal vessel reference dataset (Image_12R). Kingston University. doi:10.1109/TBME.2012.2205687. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Markings added by Viscous Time Vision, each method shown at its best-matching setting; the outer rim of the photograph is left unmarked.</p>
+    </div>
   </div>
 </div></section>
 
@@ -668,8 +686,8 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
     set(50); return set;
   }
   function tabs(group, on) {
-    group.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); on(b.dataset.v);
+    group.querySelectorAll('button[data-v]').forEach(b => b.addEventListener('click', () => {
+      group.querySelectorAll('button[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); on(b.dataset.v);
     }));
   }
   const pct = x => x.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + '%';
@@ -711,7 +729,7 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
     ['w3', 'Weld 3', 'No crack: strong ripples', 'A crack-free weld with deep ripples, the hardest case for line filters. Viscous Time Vision marks a few short traces as a possible crack to review, and less of the surface than the Frangi filter.'],
   ];
   let cur = 'w1', view = 'vtt';
-  slider($('exCmp'));
+  const setEx = slider($('exCmp'));
   $('thumbs').innerHTML = EX.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}"><img src="assets/ex/${k}_orig.jpg" alt="" width="120" height="120" loading="lazy"><span>${t}</span></button>`).join('');
   const len = x => x.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' px';
   function exShow() {
@@ -732,6 +750,27 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
   }));
   tabs($('exTabs'), v => { view = v; exShow(); });
   exShow();
+
+  // retina
+  const setR = slider($('rCmp'));
+  const RL = { vtt: 'Viscous Time Vision', frangi: 'Frangi filter', expert: "Expert's tracing" };
+  tabs($('rTabs'), v => { $('rCmp').querySelector('.tp').src = `assets/ex/r_${v}.jpg`; $('rLab').textContent = RL[v]; });
+  ['frangi','expert'].forEach(v => { const im = new Image(); im.loading = 'lazy'; im.src = `assets/ex/r_${v}.jpg`; });
+
+  // blink: flip between Viscous Time Vision and the Frangi filter
+  function blink(group, setSlider) {
+    const b = group.querySelector('.blink'); let timer = null, k = 0;
+    const press = v => group.querySelector(`button[data-v="${v}"]`).click();
+    const stop = () => { clearInterval(timer); timer = null; b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = 'Blink'; };
+    b.addEventListener('click', () => {
+      if (timer) { stop(); press('vtt'); setSlider(50); return; }
+      setSlider(0); b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'Stop';
+      press('vtt'); timer = setInterval(() => { k ^= 1; press(k ? 'frangi' : 'vtt'); }, 1100);
+    });
+    group.querySelectorAll('button[data-v]').forEach(x => x.addEventListener('pointerdown', () => { if (timer) stop(); }));
+  }
+  blink($('exTabs'), setEx);
+  blink($('rTabs'), setR);
 
   // bars
   document.querySelectorAll('[data-bars]').forEach(el => {
