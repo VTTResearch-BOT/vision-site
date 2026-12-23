@@ -197,6 +197,54 @@ td.us .y{color:var(--acc2);font-weight:600}
 .bar.eng{color:var(--ink);font-weight:600}.bar.eng .tr i{background:var(--acc)}
 .bar b{font-weight:600;text-align:right}
 .tnote{margin:16px 0 0;font-size:13.5px;color:var(--ink3);line-height:1.5;border-top:1px solid var(--rule);padding-top:12px}
+.metal{margin-top:56px}
+.metal>h3{font-size:clamp(24px,2.6vw,31px);margin:0 0 10px;letter-spacing:-.01em}
+.metal>.lead{max-width:860px}
+.mfig{background:var(--bar);border-radius:16px;padding:26px 26px 22px;margin:26px 0 0;color:#DCE4E7}
+.mfig .mrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mfig figure{margin:0}
+.mfig figure img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;background:#0B1418}
+.mfig figcaption{font-size:13px;line-height:1.45;color:var(--dim);margin-top:9px}
+.mfig figcaption b{display:block;color:#fff;font-weight:600;font-size:14px;margin-bottom:2px}
+.mfig figcaption .k{color:var(--acc3)}.mfig figcaption .f{color:#F59E8B}
+.mfig .dsw{display:flex;gap:6px;margin-top:8px}
+.mfig .dsw button{border:1px solid #3B4D56;background:transparent;color:#DCE4E7;border-radius:6px;padding:4px 10px;font:500 12.5px/1.3 var(--sans);cursor:pointer}
+.mfig .dsw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.mfig .scale{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;color:var(--dim)}
+.mfig .scale i{flex:0 0 160px;height:8px;border-radius:4px;background:linear-gradient(90deg,#000004,#420a68,#932667,#dd513a,#fca50a,#fcffa4)}
+.mcharts{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:22px}
+.mchart{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px 24px 18px}
+.mchart h4{margin:0 0 4px;font-size:17px;font-weight:600}
+.mchart .sub{margin:0 0 12px;color:var(--ink3);font-size:14px;line-height:1.5}
+.mchart svg{display:block;width:100%;height:auto}
+.mchart .key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink2);margin-top:6px}
+.mchart .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pairs{display:grid;gap:18px}
+.pair h5{margin:0 0 8px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.pair .bar{grid-template-columns:minmax(0,150px) minmax(0,1fr) 54px}
+.mgal{margin-top:22px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px 24px}
+.mgal .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.mgal .hd h4{margin:0;font-size:17px;font-weight:600}
+.mgal .vsw{display:inline-flex;max-width:100%;border:1px solid #93A1A9;border-radius:7px;overflow:hidden}
+.mtile{min-width:0}
+.mgal .vsw button{border:0;border-left:1px solid #C3CDD2;background:#fff;padding:7px 13px;font:500 13.5px/1.2 var(--sans);color:var(--ink2);cursor:pointer}
+.mgal .vsw button:first-child{border-left:0}
+.mgal .vsw button[aria-pressed=true]{background:var(--acc);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.mtile{border:0;padding:0;background:none;text-align:left;cursor:zoom-in;font:inherit;color:inherit}
+.mtile img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:7px;background:#E9EEF0}
+.mtile span{display:block;font-size:12.5px;line-height:1.35;color:var(--ink3);margin-top:6px}
+.mtile span b{color:var(--ink);font-weight:600}
+.mtile span em{font-style:normal;color:var(--acc2);font-weight:600}
+.mtile.neg span b::after{content:" · crack-free";font-weight:500;color:var(--ink3)}
+.mbox{position:fixed;inset:0;z-index:80;background:rgba(10,16,20,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox[hidden]{display:none}
+.mbox figure{margin:0;width:min(92vw,80vh,720px)}
+.mbox img{display:block;width:100%;border-radius:8px}
+.mbox figcaption{color:#DCE4E7;font-size:14px;margin-top:10px;line-height:1.5}
+.mbox button{position:fixed;top:14px;right:18px;border:0;background:#fff;border-radius:6px;font:600 14px/1 var(--sans);padding:9px 14px;cursor:pointer}
+@media (max-width:1000px){.mfig .mrow{grid-template-columns:repeat(2,minmax(0,1fr))}.mcharts{grid-template-columns:1fr}.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.mgal .vsw button{padding:7px 9px;font-size:12.5px}.mfig .dsw{flex-wrap:wrap}.mfig{padding:18px}.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mgal,.mchart{padding:18px}}
 .ttab{margin-top:24px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px 26px}
 table.lt{width:100%;border-collapse:collapse;font-size:15px}
 table.lt th{text-align:right;font-weight:600;color:var(--ink3);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:0 8px 8px;border-bottom:2px solid var(--bar);vertical-align:bottom}
@@ -226,6 +274,24 @@ table.lt tr.res td{color:var(--ink3)}
 
 .hero .two{font-size:16px;color:#9FE7DC;margin:-8px 0 20px;padding-left:14px;border-left:3px solid var(--acc3)}
 .hero .two b{color:#fff;font-weight:600}
+/* hero (bright) */
+.hero{background:radial-gradient(900px 520px at 85% 15%,rgba(14,147,132,.16),rgba(14,147,132,0) 62%),radial-gradient(800px 520px at 0% 100%,rgba(95,211,195,.16),rgba(95,211,195,0) 60%),linear-gradient(180deg,#FFFFFF 0%,#F1F8F7 100%);color:var(--ink2);border-bottom:1px solid var(--rule)}
+.hero .kicker{color:var(--acc2)}.hero .kicker::before{background:var(--acc)}
+.hero h1{color:var(--ink);font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.hero h1 em{color:var(--acc)}
+.hero .lead{color:var(--ink2);font-size:18.5px}
+.hero .lead b{color:var(--ink);font-weight:600}
+.hero .two{color:var(--acc2);border-left-color:var(--acc)}.hero .two b{color:var(--ink)}
+.hero .chips li{color:var(--ink2);background:#fff;border-color:var(--rule);box-shadow:0 1px 2px rgba(22,35,42,.04)}
+.hero .chips svg{color:var(--acc)}
+.hero .btn.ghost{color:var(--ink);border-color:#93A1A9}.hero .btn.ghost:hover{background:#fff;border-color:var(--ink)}
+.hero .es{color:var(--acc2);border-bottom-color:rgba(10,111,100,.35)}.hero .es:hover{color:var(--ink);border-color:var(--ink)}
+.hero .live{box-shadow:0 24px 60px rgba(22,35,42,.18)}
+.hero .stats{border-top-color:var(--rule)}
+.hero .stat+.stat{border-left-color:var(--rule)}
+.hero .stat b{color:var(--acc)}
+.hero .stat span{color:var(--ink2)}
+.hero .basis{color:var(--ink3);border-top-color:var(--rule)}.hero .basis a{color:var(--acc2)}
 #fields{padding:84px 0 88px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px}
 .fcard{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
@@ -319,6 +385,8 @@ footer b{color:#fff}
 footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #33454E;padding-top:16px;line-height:1.55}
 .mcta{display:none}
 @media (max-width:1150px){.top nav{display:none}}
+@media (max-width:1000px){.hero h1{font-size:38px}}
+@media (max-width:640px){.hero h1{font-size:32px}}
 @media (max-width:1000px){
   .hgrid,.ex,.rgrid,.fwrap,.g2,.tgrid2,.vgrid,.qgrid{grid-template-columns:1fr}.path,.flow{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0;padding-left:0}
@@ -329,7 +397,7 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
   .flow figure img{aspect-ratio:16/9}
 }
 @media (max-width:640px){
-  .brand span{display:none}.top .signin{display:none}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14)}
+  .brand span{display:none}.top .signin{display:none}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14)}.hero .stat+.stat{border-top-color:var(--rule)}
   .fg{grid-template-columns:1fr}.hero h1{font-size:35px}section{padding:64px 0}.tl{grid-template-columns:1fr}.wgrid,.eg,.under{grid-template-columns:1fr}
   .under div+div{border-left:0;border-top:1px solid var(--rule)}
   .wrap{padding:0 18px}.expanel,.tpanel{padding:18px}.thumbs{grid-template-columns:repeat(3,1fr)}
@@ -535,6 +603,42 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
     </tbody></table>
     <p class="fine">Scores are the precision–recall area against the expert masks, averaged over the images. Every method uses the same image scales for each material. Retinal data: CHASE_DB1, Kingston University, Fraz et al., IEEE TBME 2012, CC BY 4.0; the agreement between two experts is the second expert scored against the first.</p>
   </div>
+
+  <div class="metal" id="welds">
+    <p class="kicker">Industrial inspection · welds and metal in detail</p>
+    <h3>Every weld micrograph, as the engine sees it</h3>
+    <p class="lead">Weld surfaces are the hardest test for crack finders: the ripples of the weld bead are long, thin and regular, just like a crack. Here are all 12 BAM weld micrographs, 10 with hot cracks and 2 crack-free, with what Viscous Time Vision and the Frangi filter make of them.</p>
+
+    <div class="mfig">
+      <div class="mrow">
+        <figure><img src="assets/metal/ha_orig.jpg" alt="Colour micrograph of a TIG weld surface with hot cracks outlined in yellow by the experts" width="600" height="600" loading="lazy"><figcaption><b>A. Weld 9, as photographed</b>TIG steel weld, 50× magnification. The experts' crack outlines are in yellow.</figcaption></figure>
+        <figure><img src="assets/metal/ha_vtt.jpg" alt="Viscous Time Vision likelihood map of weld 9: the three hot cracks are bright, the surface texture stays dark" width="600" height="600" loading="lazy"><figcaption><b class="k">B. Viscous Time Vision</b>The hot cracks stand out; the surface texture stays dark. Agreement 0.87.</figcaption></figure>
+        <figure><img src="assets/metal/ha_frangi.jpg" alt="Frangi filter map of weld 9: the cracks appear among many bright marks from the surface texture" width="600" height="600" loading="lazy"><figcaption><b class="f">C. Frangi filter, same image</b>The cracks appear, but among clutter from the surface texture. Agreement 0.38.</figcaption></figure>
+        <figure><img id="mD" src="assets/metal/hc_vtt.jpg" alt="Map of a crack-free weld at 100× magnification" width="600" height="600" loading="lazy"><figcaption><b>D. A crack-free weld, 100×</b>Nothing here should be marked.
+          <span class="dsw" id="mDsw"><button type="button" data-d="vtt" aria-pressed="true">Viscous Time Vision</button><button type="button" data-d="frangi" aria-pressed="false">Frangi</button><button type="button" data-d="orig" aria-pressed="false">Image</button></span></figcaption></figure>
+      </div>
+      <div class="scale"><i></i>Brighter = more likely to be a crack. Each map is scaled to the method's own marking level.</div>
+    </div>
+
+    <div class="mcharts">
+      <div class="mchart"><h4>Agreement with the experts, weld by weld</h4><p class="sub">Precision–recall area against the expert crack masks (1 = perfect), for each of the 10 cracked welds.</p>
+        <svg id="mWeld" viewBox="0 0 640 290" role="img" aria-label="Bar chart: Viscous Time Vision scores between 0.78 and 0.91 on all 10 welds; the Frangi filter scores between 0.21 and 0.65."></svg>
+        <div class="key"><span><i style="background:var(--acc)"></i>Viscous Time Vision (mean 0.845)</span><span><i style="background:var(--slate)"></i>Frangi filter (mean 0.455)</span></div></div>
+      <div class="mchart"><h4>What gets marked</h4><p class="sub">With each method's marking level set the same way on these images.</p>
+        <div class="pairs">
+          <div class="pair"><h5>Share of the experts' crack marking found, 10 cracked welds</h5><div class="bars" data-bars='[["Viscous Time Vision",0.848,1,"%"],["Frangi filter",0.581,0,"%"]]'></div></div>
+          <div class="pair"><h5>Surface marked by mistake, 2 crack-free welds</h5><div class="bars" data-bars='[["Viscous Time Vision",0.0030,1,"%"],["Frangi filter",0.0082,0,"%"]]'></div></div>
+          <div class="pair"><h5>Cracked and crack-free welds told apart (area under the curve)</h5><div class="bars" data-bars='[["Viscous Time Vision",1.00,1],["Frangi filter",0.65]]'></div></div>
+        </div></div>
+    </div>
+
+    <div class="mgal">
+      <div class="hd"><h4>All 12 welds</h4><div class="vsw" id="mVsw" role="group" aria-label="Show"><button type="button" data-v="orig" aria-pressed="false">Image</button><button type="button" data-v="vtt" aria-pressed="true">Viscous Time Vision</button><button type="button" data-v="frangi" aria-pressed="false">Frangi</button><button type="button" data-v="expert" aria-pressed="false">Experts</button></div></div>
+      <div class="mgrid" id="mGrid"></div>
+      <p class="fine">Marks in red, the experts' marking in yellow. Scores under each image: Viscous Time Vision against the Frangi filter. Click an image to enlarge it. Images: BAM hot-cracking dataset, P. Liepold, A. Kromm and T. Kannengiesser, Bundesanstalt für Materialforschung und -prüfung, Zenodo (2025), doi:10.5281/zenodo.16919145, CC BY 4.0, 768 × 768 pixel crops; the maps and marks were added by Viscous Time Vision.</p>
+    </div>
+  </div>
+  <div class="mbox" id="mBox" hidden role="dialog" aria-modal="true" aria-label="Enlarged weld image"><button type="button" id="mClose">Close</button><figure><img id="mBig" alt=""><figcaption id="mCap"></figcaption></figure></div>
 </div></section>
 
 <section id="biomedical" class="bio"><div class="wrap">
@@ -829,11 +933,64 @@ footer .src{font-size:13px;color:#8C9BA2;margin:26px 0 0;border-top:1px solid #3
   // bars
   document.querySelectorAll('[data-bars]').forEach(el => {
     const rows = JSON.parse(el.dataset.bars), mx = Math.max(...rows.map(r => r[1]));
-    el.innerHTML = rows.map(r => `<div class="bar${r[2] ? ' eng' : ''}"><span>${r[0]}</span><span class="tr"><i data-w="${(100 * r[1] / mx).toFixed(1)}"></i></span><b>${r[1].toFixed(3)}</b></div>`).join('');
+    el.innerHTML = rows.map(r => `<div class="bar${r[2] ? ' eng' : ''}"><span>${r[0]}</span><span class="tr"><i data-w="${(100 * r[1] / mx).toFixed(1)}"></i></span><b>${r[3] === '%' ? (r[1] < 0.1 ? (100 * r[1]).toFixed(2) : Math.round(100 * r[1])) + '%' : r[1].toFixed(r[1] === 1 || r[1] === 0.65 ? 2 : 3)}</b></div>`).join('');
   });
-  const grow = () => document.querySelectorAll('.bar .tr i').forEach(i => i.style.width = i.dataset.w + '%');
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { grow(); io.disconnect(); } }, { threshold: .25 }); io.observe($('tested')); }
-  else grow();
+
+  // welds in detail
+  (() => {
+    const PV = [0.782, 0.846, 0.829, 0.848, 0.906, 0.899, 0.794, 0.896, 0.865, 0.786], PF = [0.486, 0.349, 0.496, 0.518, 0.629, 0.519, 0.314, 0.650, 0.382, 0.206];
+    const svg = $('mWeld'); if (!svg) return;
+    const W = 640, H = 290, L = 34, B = 252, T = 14, cw = (W - L - 6) / 10, bw = cw * 0.34, y = v => B - (B - T) * v;
+    let g = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach(t => { g += `<line x1="${L}" x2="${W - 4}" y1="${y(t)}" y2="${y(t)}" stroke="#E4EAED"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#67747D">${t.toFixed(2).replace(/0$/, '')}</text>`; });
+    PV.forEach((v, i) => {
+      const x = L + i * cw + cw * 0.13;
+      g += `<rect x="${x}" y="${y(v)}" width="${bw}" height="${B - y(v)}" rx="2" fill="#0E9384"><title>Weld ${i + 1}: Viscous Time Vision ${v.toFixed(3)}</title></rect>`;
+      g += `<rect x="${x + bw + 3}" y="${y(PF[i])}" width="${bw}" height="${B - y(PF[i])}" rx="2" fill="#5A6870"><title>Weld ${i + 1}: Frangi ${PF[i].toFixed(3)}</title></rect>`;
+      g += `<text x="${x + bw / 2}" y="${y(v) - 5}" text-anchor="middle" font-size="10" font-weight="600" fill="#0A6F64">${v.toFixed(2).slice(1)}</text>`;
+      g += `<text x="${x + bw + 3 + bw / 2}" y="${y(PF[i]) - 5}" text-anchor="middle" font-size="10" fill="#5A6870">${PF[i].toFixed(2).slice(1)}</text>`;
+      g += `<text x="${x + bw + 1.5}" y="${B + 17}" text-anchor="middle" font-size="11.5" fill="#45535C">${i + 1}</text>`;
+    });
+    g += `<line x1="${L}" x2="${W - 4}" y1="${B}" y2="${B}" stroke="#93A1A9"/><text x="${(L + W) / 2}" y="${H - 2}" text-anchor="middle" font-size="11.5" fill="#67747D">Weld</text>`;
+    svg.innerHTML = g;
+
+    const D = $('mDsw'), dImg = $('mD');
+    D.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      D.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      dImg.src = `assets/metal/hc_${b.dataset.d}.jpg`;
+    }));
+
+    const NAME = i => `Weld ${i}`;
+    let view = 'vtt';
+    const grid = $('mGrid');
+    const draw = () => {
+      grid.innerHTML = Array.from({ length: 12 }, (_, k) => {
+        const i = k + 1, neg = i > 10;
+        const sc = neg ? (i === 11 ? 'marked <em>0.29%</em> vs 0.45%' : 'marked <em>0.31%</em> vs 1.20%') : `<em>${PV[k].toFixed(2)}</em> vs ${PF[k].toFixed(2)}`;
+        return `<button type="button" class="mtile${neg ? ' neg' : ''}" data-i="${i}"><img src="assets/metal/m${i}_${view}.jpg" alt="${NAME(i)}${neg ? ', crack-free' : ''}, ${view === 'orig' ? 'as photographed' : view === 'expert' ? 'experts\' marking' : (view === 'vtt' ? 'Viscous Time Vision' : 'Frangi filter') + ' marks'}" width="440" height="440" loading="lazy"><span><b>${NAME(i)}</b><br>${sc}</span></button>`;
+      }).join('');
+      grid.querySelectorAll('.mtile').forEach(t => t.addEventListener('click', () => open(+t.dataset.i)));
+    };
+    const VL = { orig: 'as photographed', vtt: 'Viscous Time Vision marks', frangi: 'Frangi filter marks', expert: 'the experts\' marking' };
+    const box = $('mBox');
+    function open(i) {
+      $('mBig').src = `assets/metal/m${i}_${view}.jpg`; $('mBig').alt = `${NAME(i)}, ${VL[view]}`;
+      $('mCap').textContent = `${NAME(i)}${i > 10 ? ' (crack-free)' : ''}, ${VL[view]}.` + (i <= 10 ? ` Agreement with the experts: Viscous Time Vision ${PV[i - 1].toFixed(3)}, Frangi ${PF[i - 1].toFixed(3)}.` : '');
+      box.hidden = false; $('mClose').focus();
+    }
+    $('mClose').addEventListener('click', () => { box.hidden = true; });
+    box.addEventListener('click', e => { if (e.target === box) box.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) box.hidden = true; });
+    $('mVsw').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      view = b.dataset.v; $('mVsw').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
+    }));
+    draw();
+  })();
+  const grow = el => el.querySelectorAll('.bar .tr i').forEach(i => i.style.width = i.dataset.w + '%');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { grow(e.target); io.unobserve(e.target); } }), { threshold: .2 });
+    document.querySelectorAll('[data-bars]').forEach(el => io.observe(el));
+  } else document.querySelectorAll('[data-bars]').forEach(grow);
 
   // trial request
   const v = id => $(id).value.trim();
