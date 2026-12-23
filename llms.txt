@@ -1,6 +1,6 @@
 # Viscous Time Vision by Viscous Time Technologies
 
-> Detection and measurement software for faint, thin lines in images: hairline cracks for industrial inspection, and fine blood vessels for biomedical research (research use only). Free trials for both fields. For industrial inspection, it is crack detection and measurement software for images of concrete, welds and metal surfaces. It marks hairline and wider cracks and measures their count, length and width, while ignoring the round pores, bugholes, stains and regular surface texture (such as weld ripples) that make standard line filters raise false alarms. Every image is also analysed with the Frangi filter for comparison. It needs no training data, gives the same result every time, and runs on ordinary processors. Method by Raoul Bianchetti; software developed by Viscous Time Technologies, built on patent-pending methods.
+> Detection and measurement software for faint, thin lines in images: hairline cracks for industrial inspection, and fine blood vessels for biomedical research (research use only). Free trials for both fields. For industrial inspection, it is crack detection and measurement software for images of concrete, welds and metal surfaces. It marks hairline and wider cracks and measures their count, length and width, while ignoring the round pores, bugholes, stains and regular surface texture (such as weld ripples) that make standard line filters raise false alarms. Every image is also analysed with the Frangi filter for comparison. It needs no training data, gives the same result every time, and runs on ordinary processors. Developed by Viscous Time Technologies, based on patent-pending methods by Raoul Bianchetti.
 
 ## One engine, two fields
 
@@ -31,14 +31,18 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 - Up to 200 of the user's own images, plus built-in sample images; up to 20 images per inspection
 - Concrete and metal settings; cracks darker, brighter or either; optional pixel size for millimetres
 - PNG, JPEG, TIFF (8 or 16 bit), BMP, WebP, PGM/PPM, up to 40 MB each
-- Results: crack indicated / possible crack / no crack indicated per image; count, total and longest length, mean width, marked area; comparison with the Frangi filter; likelihood map; PDF report, CSV measurements, crack masks
+- Industrial results: crack indicated / possible crack / no crack indicated per image; count, total and longest length, mean width, marked area; comparison with the Frangi filter; likelihood map; PDF report, CSV measurements, crack masks
+- Biomedical research trial: for universities, hospital research departments and medical-technology companies; the user confirms research use and uploads only de-identified images. Retinal vessel setting for retinal photographs (fundus images): the eye area is found automatically; results per image are vessel area, total vessel length, branch points and a comparison with the Frangi filter, with a PDF report marked research use only, CSV measurements and vessel masks. Other vessel images (microscope, angiography) on request: the research team checks how the engine fits them.
 - Uploaded images are deleted after analysis; results when deleted or when the trial ends
+
+## Demo video
+
+A three-minute tour with sound on the product page (https://vision.vtt-tech.com/#demo): real weld, concrete and retinal images compared with a standard method, then both free trials, industrial inspection and biomedical research, from upload to report.
 
 ## Sample reports
 
 - [Executive summary (PDF, 3 pages)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Executive_Summary.pdf)
 - Sample inspection report: on request from info.vision@vtt-tech.com
-- Software developed by Viscous Time Technologies, based on patent-pending methods by Raoul Bianchetti.
 
 ## Licensing
 
