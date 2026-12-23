@@ -31,7 +31,7 @@ Agreement with expert crack masks, precision-recall area (1 = perfect), averaged
 
 ## Sample reports
 
-- [Executive summary (PDF, 2 pages)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Executive_Summary.pdf)
+- [Executive summary (PDF, 3 pages)](https://vision.vtt-tech.com/assets/Viscous_Time_Vision_Executive_Summary.pdf)
 - [Two-minute demo video](https://vision.vtt-tech.com/#demo)
 - Sample inspection report: on request from info.vision@vtt-tech.com
 - Software developed by Viscous Time Technologies, based on patent-pending methods by Raoul Bianchetti.
