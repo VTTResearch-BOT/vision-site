@@ -45,6 +45,10 @@ demo_18.ts
 demo_19.ts
 #EXTINF:6.000000,
 demo_20.ts
-#EXTINF:2.000000,
+#EXTINF:6.000000,
 demo_21.ts
+#EXTINF:6.000000,
+demo_22.ts
+#EXTINF:0.200000,
+demo_23.ts
 #EXT-X-ENDLIST
