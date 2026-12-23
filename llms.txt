@@ -2,14 +2,19 @@
 
 > Crack detection and measurement software for images of concrete, welds and metal surfaces. It marks hairline and wider cracks and measures their count, length and width, while ignoring the round pores, bugholes, stains and regular surface texture (such as weld ripples) that make standard line filters raise false alarms. Every image is also analysed with the Frangi filter for comparison. It needs no training data, gives the same result every time, and runs on ordinary processors. Method by Raoul Bianchetti; software developed by Viscous Time Technologies, built on patent-pending methods.
 
-## Who it is for
+## One engine, two fields
+
+- Industrial inspection (available now, free 14-day trial): cracks in concrete, welds and metal.
+- Biomedical imaging (with research partners): fine blood vessels in retinal images; closer to the experts than all four standard filters on 28 of 28 images of the CHASE_DB1 benchmark, close to the level at which two experts agree with each other (best match 0.69 against 0.78 between two experts).
+
+## Who it is for (industrial inspection)
 
 - Bridge, tunnel and building inspectors (concrete, masonry, stone)
 - Welding, fabrication and non-destructive testing (NDT) teams (weld beads, castings, machined parts)
 - Failure-analysis and materials laboratories (micrographs)
 - Drone and robotic survey companies (large image sets)
 
-It is a screening and measurement aid for trained inspectors; decisions stay with the inspection team, its procedures and the standards it works to. Next: biomedical imaging, where the same method traces faint, branching lines such as blood vessels; research groups and medical-technology partners are welcome to discuss collaborations, testing and certification.
+It is a screening and measurement aid for trained inspectors; decisions stay with the inspection team, its procedures and the standards it works to.
 
 ## Tested on public expert-labelled data
 
